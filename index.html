@@ -1,54 +1,172 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="icon" href="/assets/yiquan.jpg?v=2.0.0" type="image/png" sizes="16x16"><link rel="icon" href="/assets/yiquan.jpg?v=2.0.0" type="image/png" sizes="32x32"><meta property="og:type" content="website">
-<meta property="og:title" content="Xichen Tan">
-<meta property="og:url" content="http://xichentan.com/index.html">
-<meta property="og:site_name" content="Xichen Tan">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="Xichen Tan">
-<meta name="twitter:card" content="summary"><meta name="keywords" content="Xichen Tan, Xichen Tan"><meta name="description" content=""><title>Xichen Tan</title><link ref="canonical" href="http://xichentan.com/index.html"><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.12.1/css/all.min.css" type="text/css"><link rel="stylesheet" href="/css/index.css?v=2.0.0"><script>var Stun = window.Stun || {};
-var CONFIG = {
-  root: '/',
-  algolia: undefined,
-  fontIcon: {"prompt":{"success":"fas fa-check-circle","info":"fas fa-arrow-circle-right","warning":"fas fa-exclamation-circle","error":"fas fa-times-circle"},"copyBtn":"fas fa-copy"},
-  sidebar: {"offsetTop":"20px","tocMaxDepth":6},
-  header: {"enable":true,"showOnPost":true,"scrollDownIcon":true},
-  postWidget: {"endText":true},
-  nightMode: {"enable":true},
-  back2top: {"enable":true},
-  codeblock: {"style":"default","highlight":"light","wordWrap":false},
-  reward: false,
-  fancybox: false,
-  zoomImage: {"gapAside":"20px"},
-  galleryWaterfall: undefined,
-  lazyload: false,
-  pjax: undefined,
-  externalLink: {"icon":{"enable":true,"name":"fas fa-external-link-alt"}},
-  shortcuts: undefined,
-  prompt: {"copyButton":"Copy","copySuccess":"Copy Success","copyError":"Copy Error"},
-  sourcePath: {"js":"js","css":"css","images":"images"},
-};
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xichen Tan · 谭熙晨</title>
+  <meta name="description" content="Xichen Tan (谭熙晨), postdoctoral researcher at the College of Computer Science and Technology, National University of Defense Technology. Long video understanding, vision-language reasoning, embodied AI and multimodal safety.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="home/media/mark.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xichentan.com/">
+  <link rel="stylesheet" href="home/site.css">
+  <link rel="stylesheet" href="home/break.css">
+  <script src="data/profile.js" defer></script>
+  <script src="data/publications.js" defer></script>
+  <script src="data/patents.js" defer></script>
+  <script src="home/site.js" defer></script>
+  <script src="home/matrix.js" defer></script>
+  <script src="home/fortune.js" defer></script>
+  <script src="home/shutter.js" defer></script>
+</head>
+<body id="top">
+  <canvas id="matrix" aria-hidden="true" hidden></canvas>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 1.5v2M4.5 4.5 6 6M1.5 12h2M4.5 19.5 6 18M12 20.5v2M18 18l1.5 1.5M20.5 12h2M18 6l1.5-1.5"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M5 6.7h2.2L9 4h6l1.8 2.7H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.7a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="grad" viewBox="0 0 24 24"><path d="m1.5 9 10.5-5 10.5 5L12 14Zm4 2v5.7q6.5 5 13 0V11M22.5 9v7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6.5 6-5 6 5 6m11-12 5 6-5 6M14 3l-4 18"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-2-1-6-2-10 1Zm0 0v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H4a1 1 0 0 0-1 1v11h1"/></symbol>
+  </svg>
+  <header class="header"><div class="wrap mast">
+    <a href="#top" class="wordmark"><img width="30" height="30" src="home/media/mark.svg" alt="">Xichen Tan</a>
+    <nav aria-label="Navigation">
+      <a href="#papers" data-zh="论文">Publications</a>
+      <a href="#patents" data-zh="专利">Patents</a>
+      <a href="#experience" data-zh="经历">Experience</a>
+      <a href="#service" data-zh="学术服务">Service</a>
+      <a href="archives/index.html" data-zh="博客">Blog</a>
+    </nav>
+    <button class="language" id="language" type="button">中文</button>
+  </div></header>
+  <main class="wrap">
+    <section class="profile" aria-labelledby="name">
+      <div class="name">
+        <h1 id="name"><span data-zh="谭熙晨">Xichen Tan</span> <span class="alias" data-zh="Xichen Tan">谭熙晨</span></h1>
+        <p id="role">Postdoctoral Researcher</p>
+        <p id="affiliation">College of Computer Science and Technology, National University of Defense Technology</p>
+      </div>
+      <img class="portrait" width="160" height="193" src="home/media/xichen.jpg" alt="Xichen Tan">
+      <p class="bio" id="bio">I work on long video understanding, vision-language reasoning, embodied AI and multimodal safety.</p>
+      <div class="links">
+        <a data-contact="email" href="mailto:tanxc23@nudt.edu.cn"><svg><use href="#mail"/></svg><span data-zh="邮箱">Email</span></a>
+        <a data-contact="scholar" href="https://scholar.google.com/citations?user=YlHIglMAAAAJ"><svg><use href="#grad"/></svg>Google Scholar</a>
+        <a data-contact="github" href="https://github.com/cleanertxc"><svg><use href="#code"/></svg>GitHub</a>
+        <span class="cv-links">
+          <a data-contact="dblp" href="https://dblp.org/pid/335/5092"><svg><use href="#book"/></svg>DBLP</a>
+          <a data-contact="cv" href="home/Xichen_Tan_CV.pdf" hreflang="en" type="application/pdf"><svg><use href="#paper"/></svg><span data-zh="中文简历">English CV</span></a>
+        </span>
+      </div>
+      <div class="extras">
+        <button data-dialog="fortune"><svg><use href="#sun"/></svg><span data-zh="今日科研运势">Research fortune</span></button>
+        <span class="divider"></span>
+        <button data-dialog="game"><svg><use href="#camera"/></svg><span data-zh="快门挑战">Shutter challenge</span></button>
+      </div>
+    </section>
+    <section id="papers" aria-labelledby="pub-heading">
+      <div class="section-head"><h2 id="pub-heading" data-zh="研究论文">Publications</h2>
+        <div class="filters" role="group" aria-label="Publications">
+          <button aria-controls="works" data-view="selected" aria-pressed="true" data-zh="精选论文">Selected Papers</button>
+          <button aria-controls="works" data-view="all" aria-pressed="false"><span data-zh="全部">All</span> <span id="total"></span></button>
+        </div>
+      </div>
+      <div id="works"></div>
+      <noscript><p><a href="home/Xichen_Tan_CV_zh.pdf" lang="zh-CN">中文简历</a> · <a href="home/Xichen_Tan_CV.pdf">English CV</a></p></noscript>
+    </section>
+    <section id="patents" aria-labelledby="patent-heading">
+      <div class="section-head">
+        <h2 id="patent-heading" data-zh="发明专利">Patents</h2>
+        <span id="patent-count"></span>
+      </div>
+      <ul id="patent-list" class="history"></ul>
+    </section>
+    <section id="experience" aria-labelledby="experiences">
+      <h2 id="experiences" data-zh="教育与工作经历">Education &amp; experience</h2>
+      <ul class="history">
+        <li><div><strong data-zh="国防科技大学">National University of Defense Technology</strong><span data-zh="博士后">Postdoctoral Researcher</span></div><time data-zh="2026.07 – 至今">Jul 2026 – Present</time></li>
+        <li><div><strong data-zh="国防科技大学">National University of Defense Technology</strong><span data-zh="博士">PhD</span></div><time data-zh="2023.03 – 2026.06">Mar 2023 – Jun 2026</time></li>
+        <li><div><strong data-zh="字节跳动">ByteDance</strong><span data-zh="全栈研发工程师">Full-Stack Software Engineer</span></div><time data-zh="2020.08 – 2021.08">Aug 2020 – Aug 2021</time></li>
+        <li><div><strong data-zh="杜克大学">Duke University</strong><span data-zh="硕士">Master’s degree</span></div><time data-zh="2018.08 – 2020.05">Aug 2018 – May 2020</time></li>
+        <li><div><strong data-zh="清华大学">Tsinghua University</strong><span data-zh="学士">Bachelor’s degree</span></div><time data-zh="2014.09 – 2018.06">Sep 2014 – Jun 2018</time></li>
+      </ul>
+    </section>
+    <section id="service" aria-labelledby="reviews">
+      <h2 id="reviews" data-zh="学术服务">Academic service</h2>
+      <p data-zh="担任 ICLR、CVPR、NeurIPS、AAAI 和 WWW 等会议审稿人。">Reviewer for the International Conference on Learning Representations (ICLR), CVPR, NeurIPS, AAAI and The Web Conference (WWW).</p>
+      <p data-zh="担任 IEEE Transactions on Image Processing（TIP）、IEEE Transactions on Circuits and Systems for Video Technology（TCSVT）、Expert Systems with Applications（ESWA）等期刊审稿人。">Reviewer for journals including IEEE Transactions on Image Processing (TIP), IEEE Transactions on Circuits and Systems for Video Technology (TCSVT) and Expert Systems with Applications (ESWA).</p>
+      <p data-zh="中国计算机学会（CCF）专业会员。">Professional Member of the China Computer Federation (CCF).</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Xichen Tan</span>
+    <button id="motion" type="button" aria-pressed="true" hidden><span data-zh="动态背景">Animated background</span></button>
+    <a href="#top"><span data-zh="回到顶部">Back to top</span><svg><use href="#back"/></svg></a>
+  </footer>
 
-window.CONFIG = CONFIG;</script><meta name="generator" content="Hexo 4.2.1"></head><body><div class="container" id="container"><header class="header" id="header"><div class="header-inner"><nav class="header-nav header-nav--fixed"><div class="header-nav-inner"><div class="header-nav-menubtn"><i class="fas fa-bars"></i></div><div class="header-nav-menu"><div class="header-nav-menu-item"><a class="header-nav-menu-item__link" href="/"><span class="header-nav-menu-item__icon"><i class="fas fa-home"></i></span><span class="header-nav-menu-item__text">Home</span></a></div><div class="header-nav-menu-item"><a class="header-nav-menu-item__link" href="/archives/"><span class="header-nav-menu-item__icon"><i class="fas fa-folder-open"></i></span><span class="header-nav-menu-item__text">Archives</span></a></div><div class="header-nav-menu-item"><a class="header-nav-menu-item__link" href="/categories/"><span class="header-nav-menu-item__icon"><i class="fas fa-layer-group"></i></span><span class="header-nav-menu-item__text">Categories</span></a></div><div class="header-nav-menu-item"><a class="header-nav-menu-item__link" href="/tags/"><span class="header-nav-menu-item__icon"><i class="fas fa-tags"></i></span><span class="header-nav-menu-item__text">Tags</span></a></div></div><div class="header-nav-mode"><div class="mode"><div class="mode-track"><span class="mode-track-moon"></span><span class="mode-track-sun"></span></div><div class="mode-thumb"></div></div></div></div></nav><div class="header-banner"><div class="header-banner-info"><div class="header-banner-info__title">Xichen Tan</div><div class="header-banner-info__subtitle"></div></div><div class="header-banner-arrow"><div class="header-banner-arrow__icon"><i class="fas fa-angle-down"></i></div></div></div></div></header><main class="main" id="main"><div class="main-inner"><div class="content-wrap" id="content-wrap"><div class="content content-home" id="content"><section class="postlist"><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/07/08/19th-blog/">Chapter 20 Paging_Smaller Tables</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-07-08</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-07-27</span></span></div></header><div class="post-body"><div class="post-excerpt"><p>linear page tables在进程多的时候占用的内存空间过大，因此我们要想办法减小他。</p>
+  <dialog id="paper-figure" aria-labelledby="figure-title">
+    <div class="dialog-head">
+      <div>
+        <a id="figure-link"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h2 id="figure-title"></h2>
+      </div>
+      <button id="figure-scale" type="button"></button>
+      <button class="x" type="button" data-close aria-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="figure-view" role="region" aria-labelledby="figure-title">
+      <img id="figure-placeholder" alt="" hidden>
+      <img id="figure-image" alt="" draggable="false">
+    </div>
+  </dialog>
 
-        <h2 id="201-simple-solutionbigger-pages"   >
-          <a href="#201-simple-solutionbigger-pages" class="heading-link"><i class="fas fa-link"></i></a>20.1 Simple Solution：Bigger Pages</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/07/08/19th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/07/06/18th-blog/">Chapter 19 Paging_Faster Translations(TLBs)</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-07-06</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-07-08</span></span></div></header><div class="post-body"><div class="post-excerpt"><h2 id="191-tlbtranslation-lookaside-buffer-basic-algorithm"   >
-          <a href="#191-tlbtranslation-lookaside-buffer-basic-algorithm" class="heading-link"><i class="fas fa-link"></i></a>19.1 TLB（translation-lookaside buffer） Basic Algorithm</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/07/06/18th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/07/06/17th-blog/">Chapter 18 Paging_Introduction</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-07-06</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-07-06</span></span></div></header><div class="post-body"><div class="post-excerpt"><p>前面的章节讨论了把物理内存划分成很多大小可变的空间，这一章讨论把屋里空间划分成大小固定的空间，也叫做page。</p>
+  <dialog id="fortune" aria-labelledby="fortune-heading">
+    <div class="dialog-head">
+      <h2 id="fortune-heading" data-zh="今日科研运势">Research fortune</h2>
+      <button class="x" aria-label="Close" data-close><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="fortune-body">
+      <div class="slip" id="slip">
+        <div class="slip-meta"><time id="ticket-date"></time><span id="ticket-id"></span></div>
+        <div class="dawn" aria-hidden="true"><img src="home/media/valley.svg" alt=""></div>
+        <h3 id="reading"></h3><p id="insight"></p>
+        <div class="tips"><p><b data-zh="宜">Try</b><span id="yes"></span></p><p><b data-zh="忌">Skip</b><span id="no"></span></p></div>
+      </div>
+      <div class="ticket-actions">
+        <span data-zh="每天一签，图个开心">One per day, just for fun</span>
+        <button id="copy-ticket"><svg><use href="#copy"/></svg><span data-zh="复制签文">Copy fortune</span></button>
+      </div>
+      <output id="copied" aria-live="polite"></output>
+    </div>
+  </dialog>
 
-        <h2 id="181-overview"   >
-          <a href="#181-overview" class="heading-link"><i class="fas fa-link"></i></a>18.1 Overview</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/07/06/17th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/07/05/16th-blog/">Chapter 17 Free-Space Management</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-07-05</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-07-06</span></span></div></header><div class="post-body"><div class="post-excerpt"><p>当我们用segmentation把物理地址切分成很多小的可用空间之后，缺少连续的足够的地址空间成为了新的问题。</p>
-
-        <h2 id="172-low-level-mechanisms"   >
-          <a href="#172-low-level-mechanisms" class="heading-link"><i class="fas fa-link"></i></a>17.2 Low-level Mechanisms</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/07/05/16th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/07/03/15th-blog/">Chapter 16 Segmentation</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-07-03</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-07-05</span></span></div></header><div class="post-body"><div class="post-excerpt"><p>主要是解决虚拟地址空间中stack和heap之间浪费过大的问题</p>
-
-        <h2 id="161-segmentationgeneralized-basebounds"   >
-          <a href="#161-segmentationgeneralized-basebounds" class="heading-link"><i class="fas fa-link"></i></a>16.1 Segmentation：Generalized Base/Bounds</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/07/03/15th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/06/23/14th-blog/">Chapter 15 Mechanism_Address Translation</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-06-23</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-06-25</span></span></div></header><div class="post-body"><div class="post-excerpt"><p>主要是利用OS和硬件来达到从虚拟地址向真实的物理地址的转换。（hardware-based address translation or address translation）</p>
-
-        <h2 id="153-dynamichardware-basedrelocation"   >
-          <a href="#153-dynamichardware-basedrelocation" class="heading-link"><i class="fas fa-link"></i></a>15.3 Dynamic（Hardware-based）Relocation</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/06/23/14th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/06/22/13th-blog/">Chapter 13 The Abstraction_Address Spaces</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-06-22</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-06-22</span></span></div></header><div class="post-body"><div class="post-excerpt"><h2 id="132-multiprogramming-and-time-sharing"   >
-          <a href="#132-multiprogramming-and-time-sharing" class="heading-link"><i class="fas fa-link"></i></a>13.2 Multiprogramming and Time Sharing</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/06/22/13th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/06/19/12th-blog/">Chapter 10 Multiprocessor Scheduling(Advanced)</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-06-19</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-06-22</span></span></div></header><div class="post-body"><div class="post-excerpt"><p>并发和并行的区别在于：并发可以允许任务同时存在，并行允许任务同时执行，如果有多个CPU，并发的任务也可以并行，所以两者并不完全对立。</p>
-
-        <h2 id="101-background-multiprocessor-architecture"   >
-          <a href="#101-background-multiprocessor-architecture" class="heading-link"><i class="fas fa-link"></i></a>10.1 Background: Multiprocessor Architecture</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/06/19/12th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/06/17/11th-blog/">Chapter 9 Scheduling-Proportional Share</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-06-17</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-06-19</span></span></div></header><div class="post-body"><div class="post-excerpt"><p>idea就是想给每个程序都拥有公平的机会来使用CPU，类似于中彩票，优先级高的程序中彩票的几率就大一点(多买几张彩票)。</p>
-
-        <h2 id="91-basic-concepttickets-represent-your-share"   >
-          <a href="#91-basic-concepttickets-represent-your-share" class="heading-link"><i class="fas fa-link"></i></a>9.1 Basic Concept：Tickets Represent Your Share</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/06/17/11th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article><article class="postlist-item post"><header class="post-header"><h1 class="post-title"><a class="post-title__link" href="/2020/06/16/10th-blog/">Chapter 8 Scheduling—The Multi-Level Feedback Queue</a></h1><div class="post-meta"><span class="post-meta-item post-meta-item--createtime"><span class="post-meta-item__icon"><i class="far fa-calendar-plus"></i></span><span class="post-meta-item__info">Created</span><span class="post-meta-item__value">2020-06-16</span></span><span class="post-meta-item post-meta-item--updatetime"><span class="post-meta-item__icon"><i class="far fa-calendar-check"></i></span><span class="post-meta-item__info">Updated</span><span class="post-meta-item__value">2020-06-19</span></span></div></header><div class="post-body"><div class="post-excerpt"><h2 id="81-mlfq-basic-rules"   >
-          <a href="#81-mlfq-basic-rules" class="heading-link"><i class="fas fa-link"></i></a>8.1 MLFQ: Basic Rules</h2></div><div class="post-readmore"><a class="post-readmore__link" href="/2020/06/16/10th-blog/"><span class="post-readmore__text">Read More</span><span class="post-readmore__icon"><i class="fas fa-long-arrow-alt-right"></i></span></a></div></div></article></section><nav class="paginator"><div class="paginator-inner"><span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/"><i class="fas fa-angle-right"></i></a></div></nav></div></div><div class="sidebar-wrap" id="sidebar-wrap"><aside class="sidebar" id="sidebar"><section class="sidebar-toc hide"></section><!-- ov = overview--><section class="sidebar-ov"><div class="sidebar-ov-author"><div class="sidebar-ov-author__avatar"><img class="sidebar-ov-author__avatar_img" src="/assets/yiquan.jpg" alt="avatar"></div><p class="sidebar-ov-author__text">show me your code</p></div><div class="sidebar-ov-state"><a class="sidebar-ov-state-item sidebar-ov-state-item--posts" href="/archives/"><div class="sidebar-ov-state-item__count">19</div><div class="sidebar-ov-state-item__name">Archives</div></a><a class="sidebar-ov-state-item sidebar-ov-state-item--categories" href="/categories/"><div class="sidebar-ov-state-item__count">5</div><div class="sidebar-ov-state-item__name">Categories</div></a><a class="sidebar-ov-state-item sidebar-ov-state-item--tags" href="/tags/"><div class="sidebar-ov-state-item__count">4</div><div class="sidebar-ov-state-item__name">Tags</div></a></div><div class="sidebar-ov-cc"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener" data-popover="Creative Commons" data-popover-pos="up"><img src="/images/cc-by-nc-sa.svg"></a></div></section></aside></div><div class="clearfix"></div></div></main><footer class="footer" id="footer"><div class="footer-inner"><div><span>Copyright © 2020</span><span class="footer__icon"><i class="fas fa-heart"></i></span><span>Xichen Tan</span></div><div><span>Powered by <a href="http://hexo.io/" title="Hexo" target="_blank" rel="noopener">Hexo</a></span><span> v4.2.1</span><span class="footer__devider">|</span><span>Theme - <a href="https://github.com/liuyib/hexo-theme-stun/" title="Stun" target="_blank" rel="noopener">Stun</a></span><span> v2.0.0</span></div></div></footer><div class="loading-bar" id="loading-bar"><div class="loading-bar__progress"></div></div><div class="back2top" id="back2top"><span class="back2top__icon"><i class="fas fa-rocket"></i></span></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@v3.4.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-animate@1.5.2/velocity.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-animate@1.5.2/velocity.ui.min.js"></script><script src="https://cdn.jsdelivr.net/npm/canvas-nest.js@1.0.1/dist/canvas-nest.min.js" color="0,0,0" opacity="0.6" count="99" zIndex="-1"></script><link href="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/katex.min.css" rel="stylesheet" type="text/css"><link href="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/contrib/copy-tex.css" rel="stylesheet" type="text/css"><script src="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/contrib/copy-tex.min.js"></script><script src="/js/utils.js?v=2.0.0"></script><script src="/js/stun-boot.js?v=2.0.0"></script><script src="/js/scroll.js?v=2.0.0"></script><script src="/js/header.js?v=2.0.0"></script><script src="/js/sidebar.js?v=2.0.0"></script></body></html>
+  <dialog id="game" aria-labelledby="game-heading">
+    <div class="dialog-head">
+      <h2 id="game-heading" data-zh="快门挑战">Shutter challenge</h2>
+      <button class="x" aria-label="Close" data-close><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="game-body">
+      <div class="scores">
+        <span><span data-zh="得分">Score</span> <b id="score">0</b></span>
+        <span><span data-zh="连击">Combo</span> <b id="combo">0</b></span>
+        <span><span data-zh="最高">Best</span> <b id="best">0</b></span>
+        <span id="lives" role="img"></span>
+      </div>
+      <button type="button" id="viewfinder">
+        <img src="home/media/valley.svg" alt="">
+        <canvas width="960" height="540" id="sky" aria-hidden="true"></canvas>
+        <span id="feedback" role="status"></span>
+      </button>
+      <div class="game-copy">
+        <p id="instructions"></p>
+        <button class="pause" id="pause" hidden></button>
+      </div>
+      <button id="shutter" type="button" class="primary"></button>
+    </div>
+  </dialog>
+</body>
+</html>

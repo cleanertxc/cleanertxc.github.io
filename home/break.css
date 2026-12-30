@@ -1,0 +1,92 @@
+body:has(dialog[open]){overflow:hidden}
+dialog{color:var(--ink);border:0;border-radius:20px;padding:0;width:min(440px,100% - 26px);max-width:none;max-height:calc(100dvh - 28px);margin:auto;background:white;box-shadow:0 22px 90px #0e2c3133;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(13,34,34,.48)}
+.dialog-head,.ticket-actions,.slip-meta,.scores,.game-copy{display:flex;align-items:center;justify-content:space-between}
+.dialog-head{padding:13px 13px 9px 24px}
+.dialog-head h2{font-family:inherit;line-height:1.4;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.x{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#526563}
+.x:hover{background:#f0f4f2}
+.x svg{width:20px;height:20px}
+#paper-figure{
+  width:min(1240px,100% - 44px);border-radius:14px;padding:0 22px 22px;
+}
+#paper-figure[open]{display:flex;flex-direction:column}
+#paper-figure .dialog-head{gap:10px;padding:18px 0 16px}
+#paper-figure h2{margin-top:2px;font-size:17px;text-wrap:balance}
+#paper-figure .x{flex:none}
+#figure-link{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600}
+#figure-scale{flex:none;margin-left:auto;font-size:14px;min-height:42px;padding:0 8px;color:var(--accent);font-weight:550}
+#figure-scale:disabled{color:var(--dim);cursor:progress}
+#figure-view{min-height:0;overflow:auto;overscroll-behavior:contain}
+#figure-view:not(.zoomed){display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center}
+#figure-view:focus-visible{outline:2px solid #299a81;outline-offset:3px}
+#figure-placeholder{width:100%;max-height:100%;min-height:0;object-fit:contain;cursor:progress}
+#figure-image{display:block;max-width:100%;max-height:100%;min-width:0;min-height:0;margin:auto;cursor:zoom-in;user-select:none}
+#figure-view.zoomed img{max-width:320%;max-height:none;min-width:145%;cursor:grab}
+#figure-view.zoomed img:active{cursor:grabbing}
+.fortune-body,.game-body{padding:0 23px 20px}
+.slip{background:#fcf8ed;border:1px solid #e3dbc8;border-radius:13px;overflow:hidden;color:#38433d;text-align:center}
+.slip-meta{padding:13px 18px 12px;font-size:12.5px;font-variant-numeric:tabular-nums;color:#75522f}
+#ticket-id{font-family:ui-monospace,monospace;letter-spacing:.06em}
+.dawn{width:100%;aspect-ratio:2.96;overflow:hidden;position:relative}
+.dawn img{position:absolute;width:100%;height:auto;display:block;top:-34%}
+.slip h3{line-height:1.2;font-family:var(--serif);font-weight:500;font-size:34px;margin:24px 12px 11px;color:#92411f;text-wrap:balance}
+:lang(zh-CN) .slip h3{letter-spacing:.08em;font-weight:600}
+.slip #insight{margin:auto;font-size:15px;padding:0 24px 19px;line-height:1.65;text-wrap:pretty}
+.slip .tips{padding:13px 0 16px;margin:0 21px;border-top:1px solid #e3dbc8;text-align:left;font-size:14px}
+.tips p{display:flex;align-items:baseline;gap:12px;padding:5px 0;line-height:1.45}
+.tips b{min-width:2.45em;color:#006550}
+.tips p+p b{color:#a04925}
+:lang(zh-CN) .tips b{min-width:1.5em}
+.ticket-actions{font-size:13px;color:var(--dim);padding-top:12px;gap:13px}
+.ticket-actions button{color:var(--accent);font-weight:550;display:inline-flex;align-items:center;gap:5px;min-height:36px}
+#copied{display:block;font-size:13px;text-align:right;color:var(--accent)}
+#copied:empty{display:none}
+#game{width:min(610px,100% - 24px)}
+.scores{font-size:13px;color:var(--dim);flex-wrap:wrap;gap:5px 15px;font-variant-numeric:tabular-nums;padding:0 0 11px}
+.scores b{font-size:17px;color:var(--ink);padding-left:4px}
+#lives{display:flex;gap:3px;color:#be4c32}
+#lives svg{width:18px;height:18px;fill:currentColor;stroke:none}
+#lives .empty{color:#dedfda}
+#viewfinder{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:block;border-radius:12px;background:#c1dcd4;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#viewfinder canvas,#viewfinder img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#feedback{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);border-radius:30px;padding:6px 15px;background:#102f30df;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+#feedback:empty{display:none}
+.game-copy{margin:12px 0 15px;gap:16px;min-height:44px}
+#instructions{font-size:14px;color:#405751}
+.pause{flex:none;color:var(--accent);font-weight:550;min-height:44px;min-width:44px;font-size:14px}
+.primary{display:block;width:100%;min-height:46px;border-radius:9px;color:#fff;background:#166452;font-weight:550;font-size:16px}
+.primary:hover{background:#0e5142;color:white}
+.primary:active{transform:translateY(1px)}
+.primary:disabled{opacity:.72}
+#game [data-phase=running] #viewfinder{cursor:crosshair}
+@media(prefers-reduced-motion:no-preference){
+  .slip{animation:draw .38s cubic-bezier(.22,.85,.32,1)}
+  #viewfinder.flash:after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:snap .21s ease-out}
+  @keyframes snap{from{opacity:.57}to{opacity:0}}
+  @keyframes draw{from{opacity:.3;transform:translateY(8px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+}
+@media(max-width:500px){
+  #paper-figure{width:calc(100% - 18px);padding:0 12px 14px;border-radius:10px}
+  #paper-figure .dialog-head{gap:3px;padding:12px 0}
+  #paper-figure h2{font-size:14px}
+  #figure-link,#figure-scale{font-size:12px}
+  #figure-scale{padding:0 4px}
+  #paper-figure .x{width:36px}
+  .fortune-body,.game-body{padding:0 15px 16px}
+  .dialog-head{padding:9px 10px 8px 16px}
+  .slip .tips{margin:0 16px}.slip #insight{padding-inline:16px}
+  .scores{gap:4px 8px;font-size:12px}.scores b{font-size:15px;padding-left:1px}
+  #lives svg{width:15px;height:15px}
+  #feedback{font-size:12px;padding:4px 10px}
+  .ticket-actions button{min-height:44px}
+}
+@media(max-height:530px) and (orientation:landscape){
+  #paper-figure .dialog-head{padding:6px 0 9px}
+  #game{width:min(820px,100% - 22px)}
+  .game-body{display:grid;grid-template-columns:min(55vw,85vh) 1fr;grid-template-rows:auto 1fr auto;gap:7px 16px;padding-bottom:14px}
+  .game-body #viewfinder{grid-column:1;grid-row:1/4}
+  .game-copy,.scores{margin:0;padding:0;font-size:12px}
+  .game-copy{flex-wrap:wrap;gap:0}
+  .dialog-head{padding-top:4px;padding-bottom:4px}
+}

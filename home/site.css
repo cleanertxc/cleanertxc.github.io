@@ -240,3 +240,24 @@ footer a{gap:3px}
 @media(max-width:680px){
   .cameras{gap:9px}.cameras figcaption{font-size:12px}
 }
+
+/* Keep the three quiet break links on one line, even on a narrow phone. */
+.extras .short-extra{display:none}
+.extras button{white-space:nowrap}
+.extras [data-dialog=pond] svg{color:#128471}
+#pond-boot{padding:10px 22px 24px;font-size:14px;color:var(--dim)}
+#pond-retry{font-weight:600;color:var(--accent);padding:8px}
+@media(max-width:490px){
+  html:lang(en) .extras button .short-extra{display:inline}
+  html:lang(en) .extras button:has(.short-extra) [data-zh]{display:none}
+  .extras{gap:clamp(6px,calc(9vw - 22px),13px)}
+  .extras button{gap:5px}
+}
+@media(max-width:360px){
+  .extras button{font-size:13px;gap:4px}
+  .extras{gap:6px}
+}
+@media(max-width:309px){
+  .extras button svg,.extras .divider{display:none}
+  .extras{justify-content:space-between}
+}

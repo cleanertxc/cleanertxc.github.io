@@ -1,0 +1,184 @@
+/* Goose Pond is loaded only while its dialog is requested. */
+#pond{
+  width:min(510px,100% - 20px,max(300px,100dvh - 208px));
+  color:#193d39;background:#fff;--edge:18px;
+  -webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;
+}
+#pond .dialog-head{padding:10px 9px 4px calc(var(--edge) + 2px)}
+#pond .dialog-head h2{font-size:20px;letter-spacing:.01em;line-height:1.35;color:#153f37}
+#pond-sound{width:42px;height:42px;margin-left:auto;display:grid;place-items:center;border-radius:50%;color:#60736f}
+#pond-sound:hover{background:var(--subtle)}
+#pond-sound[aria-pressed=true]{color:var(--accent)}
+#pond-sound[aria-pressed=false] .sound-on,#pond-sound[aria-pressed=true] .sound-off{display:none}
+#pond-body{padding:0 var(--edge) 16px}
+.pond-hud{display:flex;align-items:center;gap:14px;color:#526764;font-size:14px;line-height:1.4;margin:0 1px 12px;white-space:nowrap}
+.pond-hud b{color:#14483d;font-weight:650}
+#pond-level{background:#e5f5ef;color:#036853;padding:5px 10px;border-radius:8px}
+#pond-progress{margin-right:auto}
+.pond-scene{position:relative;isolation:isolate;user-select:none;-webkit-user-select:none}
+#pond-water{
+  position:relative;width:100%;aspect-ratio:5/4;touch-action:none;overflow:hidden;
+  border-radius:20px;background:#88d7cf url("media/pond/pond.webp") center/cover;
+  box-shadow:inset 0 0 0 1px #17766526,inset 0 1px 5px #15423721;
+}
+#pond-piles,#pond-splash{position:absolute;inset:0}
+#pond-splash{pointer-events:none;z-index:4}
+.pond-stack{position:absolute;transform:translate(-50%,-50%);width:19.8%;aspect-ratio:1;pointer-events:none}
+.deep .pond-stack{width:16.7%}
+.pond-stack img,.pond-flight,.pond-cargo{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+.pond-under{
+  position:absolute;inset:0;transform:translate(var(--offset),-28%) scale(.79) rotate(-15deg);
+  filter:saturate(.8) brightness(.89);opacity:.73;transition:opacity .15s,transform .26s;
+}
+.pond-piece{
+  position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:auto;
+  outline-offset:0;touch-action:none;border-radius:50%;
+  transition:translate .32s cubic-bezier(.15,.74,.2,1.28),scale .14s;
+}
+.pond-piece:before{
+  position:absolute;content:"";width:79%;height:23%;bottom:5%;left:10%;border-radius:50%;
+  background:radial-gradient(ellipse at center,#005e635c 5%,#0065552e 50%,transparent 72%);
+  border-bottom:2px solid #e1fff7a8;
+}
+.pond-piece:focus-visible{outline:3px solid #034f44;outline-offset:1px;border-radius:50%;box-shadow:0 0 0 3px #e7ffea}
+.pond-float{
+  position:relative;transform:rotate(var(--turn));filter:drop-shadow(1px 4px 2px #12433644) saturate(1.18);
+  animation:pond-bob 3.6s var(--delay) ease-in-out infinite;
+}
+@keyframes pond-bob{
+  0%,100%{transform:translateY(0) rotate(var(--turn))}
+  50%{transform:translateY(-3%) rotate(calc(var(--turn) + 4deg))}
+}
+@media(hover:hover){
+  #pond-water:not(.peeking) .pond-piece:hover{scale:1.1}
+  .pond-stack:hover,.pond-stack:focus-within{z-index:2}
+}
+#pond-water:not(.peeking) .pond-piece:active{scale:.9}
+#pond-water.peeking,#pond-water.peeking .pond-piece{cursor:grabbing}
+.key-peek{--dx:20px;--dy:-15px}
+:is(.peeking,.key-peek) .pond-under{opacity:1;filter:saturate(1.15) drop-shadow(0 3px 3px #073b3d4a);transform:scale(.92)}
+:is(.peeking,.key-peek) .pond-piece{translate:var(--dx) var(--dy);transition:translate .04s}
+:is(.peeking,.key-peek) .pond-under+.pond-piece{opacity:.28}
+.pond-ring{
+  position:absolute;display:block;width:19%;aspect-ratio:2/1;pointer-events:none;
+  border:2px solid #edfff7;border-radius:50%;box-shadow:0 1px 2px #01858e42;
+  animation:pond-ring .67s ease-out forwards;
+}
+@keyframes pond-ring{from{transform:translate(-50%,-50%) scale(.2);opacity:.85}to{transform:translate(-50%,-50%) scale(1.65);opacity:0}}
+.pond-flight{position:absolute;z-index:5;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 5px #143b3a45)}
+.pond-cheer{
+  position:absolute;bottom:5%;left:50%;padding:4px 16px;
+  background:#104d42ed;color:#fff;border-radius:20px;font-size:15px;white-space:nowrap;
+  transform:translateX(-50%);animation:pond-cheer .87s ease-out both;
+}
+@keyframes pond-cheer{
+  0%{transform:translate(-50%,40%) scale(.7);opacity:.1}
+  28%{transform:translate(-50%,-10%) scale(1.03);opacity:1}
+  72%{opacity:1}100%{transform:translate(-50%,-45%);opacity:0}
+}
+
+/* The six recesses in the little wooden boat are also the capacity meter. */
+#pond-boat{
+  position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:1.25%;margin:9px 0 0;padding:2% 3% 2.4%;
+  background:linear-gradient(177deg,#ffdda1 5%,#f4c480 100%);border-radius:16% 16% 10% 10% / 53% 53% 66% 66%;
+  border:1px solid #cea061;box-shadow:inset 0 2px #ffedc8,inset 0 -4px #dd9952,0 3px 5px #7f551218;
+}
+#pond-boat>span{
+  background:linear-gradient(#fae3b9,#fff3d6);box-shadow:inset 0 2px 4px #8e59274a,0 1px 0 #fff4ca;
+  border:1px solid #bb844f80;display:grid;place-items:center;aspect-ratio:1;min-width:0;border-radius:27%;
+}
+#pond-boat.tight>span:empty{background:#ffd7b9;border-color:#cb6a42;box-shadow:inset 0 0 0 2px #cb6a42}
+.pond-cargo{width:94%;filter:drop-shadow(0 2px 1px #6d4f3536) saturate(1.25)}
+.pond-arrive .pond-cargo{animation:pond-land .18s .2s ease-out backwards}
+.pond-match .pond-cargo{animation:pond-clear .25s .22s ease-in forwards}
+.pond-match.pond-arrive .pond-cargo{animation:pond-land .05s .19s backwards,pond-clear .23s .24s ease-in forwards}
+.pond-match{animation:pond-flash .23s .22s ease-in}
+@keyframes pond-land{0%{opacity:0;transform:scale(.7)}65%{opacity:1;transform:scale(1.09)}}
+@keyframes pond-flash{50%{background:#fffde6;box-shadow:0 0 18px #fff7a1}}
+@keyframes pond-clear{35%{transform:scale(1.18)}100%{transform:scale(0) rotate(20deg);opacity:0}}
+#pond-help{margin:12px 0;text-align:center;color:#435e59;font-size:14px;line-height:1.45;text-wrap:balance}
+.pond-actions{display:flex;gap:10px}
+.pond-actions button{
+  display:flex;flex:1;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  font-size:15px;color:#126554;border-radius:11px;font-weight:550;background:#ecf6f1;
+}
+.pond-actions button:hover:enabled{background:#ddf0e8}
+.pond-actions button:active:enabled{transform:translateY(1px)}
+.pond-actions button:disabled{background:#f5f7f6;color:#849792;cursor:default}
+.pond-actions b{display:grid;place-items:center;background:white;font-size:12px;width:20px;height:20px;border-radius:50%}
+#pond-restart{color:#526764;background:#f2f5f4}
+#pond-restart:hover:enabled{background:#e5edea}
+#pond-restart:disabled{color:#849792}
+#pond-live{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+#pond-result{
+  display:grid;position:absolute;inset:0;z-index:6;place-items:center;background:#083b3a65;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:19px;
+}
+.pond-card{
+  width:min(87%,300px);padding:13px 20px 18px;background:#fffef9;border-radius:19px;text-align:center;
+  box-shadow:0 5px 22px #0c393143;animation:pond-in .2s ease-out;
+}
+@keyframes pond-in{from{transform:scale(.91);opacity:.3}}
+#pond-mascot{display:block;margin:0 auto 2px;filter:drop-shadow(0 4px 3px #1047352b)}
+#pond-outcome{font-size:21px;line-height:1.4;font-weight:650;color:#154e42}
+#pond-recap{margin:7px 0 15px;color:#49605c;font-size:14px;line-height:1.45;text-wrap:balance}
+#pond-again{margin-top:6px;font-size:14px;font-weight:550;min-height:38px;color:#4b6560}
+#pond-again:hover{color:var(--accent);text-decoration:underline}
+
+@media(max-width:465px),(max-height:655px){
+  #pond{--edge:12px}
+  #pond .dialog-head{padding:5px 6px 4px calc(var(--edge) + 2px)}
+  #pond .dialog-head h2{font-size:18px}
+  #pond-body{padding-bottom:12px}
+  .pond-hud{font-size:13px;gap:10px;margin:0 0 9px}
+  #pond-level{padding:4px 8px}
+  .pond-actions{gap:6px}
+  .pond-actions button{font-size:14px;gap:5px}
+  #pond-help{font-size:13px;margin:10px 0}
+  #pond-boat{margin-top:7px}
+  .pond-card{padding:12px 16px}
+  #pond-mascot{width:68px;height:68px}
+  #pond-water{border-radius:15px}
+}
+@media(max-width:421px),(max-height:643px){
+  #pond-help{min-height:2.9em;display:grid;align-content:center;margin:5px 0}
+}
+@media(max-width:370px),(max-height:575px){
+  #pond{--edge:9px}
+  .pond-hud{font-size:12px;gap:7px}
+  #pond-level{padding:4px 6px}
+  .pond-actions button{gap:4px;font-size:13px}
+  .pond-actions b{width:17px;height:17px}
+  #pond-mascot{width:55px;height:55px}
+  #pond-outcome{font-size:18px}
+  #pond-recap{font-size:13px;margin:6px 0 10px}
+  #pond-next{font-size:15px;min-height:40px}
+  #pond-again{margin-top:4px;min-height:34px}
+  .pond-card{padding:9px 14px}
+}
+@media(orientation:landscape) and (max-height:554px) and (min-width:510px){
+  #pond{--panel-left:min(52vw,100dvh - 98px);width:min(100% - 18px,var(--panel-left) + 328px)}
+  #pond .dialog-head{padding-block:1px}
+  #pond-body{
+    display:grid;grid-template-columns:var(--panel-left) 1fr;grid-template-rows:1fr auto 1fr;gap:5px 14px;
+    align-items:center;padding-bottom:10px;
+  }
+  .pond-scene{grid-row:1/4;grid-column:1}
+  .pond-hud{display:grid;grid-template-columns:1fr 1fr;text-align:center;justify-items:center;margin:0;gap:6px}
+  #pond-progress{margin:0}
+  #pond-help{margin:3px 0}
+  .pond-actions{align-self:center}
+  .pond-actions button{flex-wrap:wrap;font-size:13px;gap:4px;padding:6px 2px}
+  .pond-actions svg{display:none}
+}
+@media(max-height:354px){
+  #pond{max-height:calc(100dvh - 12px)}
+  #pond .dialog-head{padding-block:0}
+  .pond-card{width:93%;padding:6px 9px}
+  #pond-mascot{width:38px;height:38px}
+  #pond-recap{font-size:12px;line-height:1.3}
+  #pond-again{min-height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  #pond *,#pond *::before{animation:none!important;transition:none!important}
+}

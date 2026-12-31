@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="home/media/mark.svg" type="image/svg+xml">
   <link rel="canonical" href="https://xichentan.com/">
-  <link rel="stylesheet" href="home/site.css?v=e08d56be">
+  <link rel="stylesheet" href="home/site.css?v=216d37fb">
   <link rel="stylesheet" href="home/break.css">
   <script src="data/profile.js?v=402c5c15" defer></script>
   <script src="data/publications.js?v=ca278ddc" defer></script>
   <script src="data/patents.js" defer></script>
-  <script src="home/site.js?v=5b3ec4c7" defer></script>
+  <script src="home/site.js?v=9467a3fe" defer></script>
   <script src="home/matrix.js?v=23789361" defer></script>
   <script src="home/fortune.js" defer></script>
   <script src="home/shutter.js" defer></script>
@@ -24,6 +24,7 @@
   <canvas id="matrix" aria-hidden="true" hidden></canvas>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 1.5v2M4.5 4.5 6 6M1.5 12h2M4.5 19.5 6 18M12 20.5v2M18 18l1.5 1.5M20.5 12h2M18 6l1.5-1.5"/></symbol>
+    <symbol id="goose" viewBox="0 0 24 24"><path d="M18.6 8.5c-2.6.5-2.1 3.2-.6 5 1 1.3.7 3.6-.8 4.8-3.3 2.6-10.9 1.8-13.5-2.3L2 12.4c3 1.4 5.1-.9 8.1-.3 1.8.3 2.2-1.2 2-3.4-.4-3.4 1.5-6.4 4.5-5.8 1.4.3 2.1 1.3 2.4 2.5L22 7l-3.4 1.5Z"/><path d="M7.4 15.4q2.4 1.9 5 .4M16.4 5.9h.06"/></symbol>
     <symbol id="camera" viewBox="0 0 24 24"><path d="M5 6.7h2.2L9 4h6l1.8 2.7H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.7a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
     <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8M8 16h6"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -71,9 +72,11 @@
         </span>
       </div>
       <div class="extras">
-        <button data-dialog="fortune"><svg><use href="#sun"/></svg><span data-zh="今日科研运势">Research fortune</span></button>
+        <button data-dialog="fortune" aria-labelledby="fortune-heading" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#sun"/></svg><span data-zh="今日科研运势">Research fortune</span><span class="short-extra">Fortune</span></button>
         <span class="divider"></span>
-        <button data-dialog="game"><svg><use href="#camera"/></svg><span data-zh="快门挑战">Shutter challenge</span></button>
+        <button data-dialog="game" aria-labelledby="game-heading" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#camera"/></svg><span data-zh="快门挑战">Shutter challenge</span><span class="short-extra">Shutter</span></button>
+        <span class="divider"></span>
+        <button data-dialog="pond" aria-haspopup="dialog" aria-controls="pond"><svg aria-hidden="true"><use href="#goose"/></svg><span data-zh="鹅塘三消">Goose Pond</span></button>
       </div>
     </section>
     <section id="papers" aria-labelledby="pub-heading">
@@ -190,6 +193,58 @@
         <button class="pause" id="pause" hidden></button>
       </div>
       <button id="shutter" type="button" class="primary"></button>
+    </div>
+  </dialog>
+  <dialog id="pond" aria-labelledby="pond-heading" data-css="home/pond.css?v=83096f63" data-js="home/pond.js?v=8c0c1668">
+    <div class="dialog-head">
+      <h2 id="pond-heading" data-zh="鹅塘三消">Goose Pond</h2>
+      <button type="button" id="pond-sound" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound-on" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/><path class="sound-off" d="m16 10 5 5m-5 0 5-5"/></svg>
+      </button>
+      <button type="button" class="x" data-close aria-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="pond-boot"><span role="status" data-zh="正在布置鹅塘…">Preparing the pond…</span>
+      <button type="button" id="pond-retry" hidden data-zh="重新加载">Reload</button>
+    </div>
+    <div id="pond-body" hidden>
+      <div class="pond-hud">
+        <b id="pond-level"></b>
+        <span id="pond-progress"></span>
+        <span><span data-zh="得分">Score</span> <b id="pond-score">0</b></span>
+        <span><span data-zh="最佳">Best</span> <b id="pond-best">0</b></span>
+      </div>
+      <div class="pond-scene">
+        <div id="pond-water" role="group" aria-describedby="pond-help">
+          <div id="pond-piles"></div>
+          <div id="pond-splash" aria-hidden="true"></div>
+        </div>
+        <div id="pond-boat" role="group"></div>
+        <div id="pond-result" hidden>
+          <div class="pond-card">
+            <img id="pond-mascot" width="86" height="86" alt="">
+            <h3 id="pond-outcome"></h3>
+            <p id="pond-recap"></p>
+            <button type="button" id="pond-next" class="primary"></button>
+            <button type="button" id="pond-again"></button>
+          </div>
+        </div>
+      </div>
+      <p id="pond-help"></p>
+      <div class="pond-actions">
+        <button id="pond-undo" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12h-4M9 4 4 9l5 5"/></svg>
+          <span data-zh="撤回">Undo</span><b></b>
+        </button>
+        <button id="pond-wave" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7q2.5 3 5 0t5 0 5 0 5 0M2 12q2.5 3 5 0t5 0 5 0 5 0M2 17q2.5 3 5 0t5 0 5 0 5 0"/></svg>
+          <span data-zh="翻浪">Stir</span><b></b>
+        </button>
+        <button id="pond-restart" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.4 9.5a8.45 8.45 0 1 1 .7 7"/></svg>
+          <span data-zh="重玩">Restart</span>
+        </button>
+      </div>
+      <span id="pond-live" role="status" aria-atomic="true"></span>
     </div>
   </dialog>
 </body>

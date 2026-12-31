@@ -266,6 +266,41 @@
     allPapers = button.dataset.view === 'all';
     renderPapers();
   }));
+  // The pond has its own artwork and rules. Fetch them only after a visitor opens it.
+  const pond = $('#pond');
+  const lazyAssets = new Map();
+  function loadPondAsset(url, type) {
+    if (lazyAssets.has(url)) return lazyAssets.get(url);
+    const asset = element(type);
+    if (type === 'link') { asset.rel = 'stylesheet'; asset.href = url; }
+    else asset.src = url;
+    const ready = new Promise((resolve, reject) => {
+      asset.onload = resolve;
+      asset.onerror = () => { lazyAssets.delete(url); asset.remove(); reject(); };
+      document.head.append(asset);
+    });
+    lazyAssets.set(url, ready);
+    return ready;
+  }
+  let loadingPond = false;
+  async function openPond() {
+    if (loadingPond) return;
+    loadingPond = true;
+    const status = $('#pond-boot span'), retry = $('#pond-retry');
+    status.textContent = text('Preparing the pond…', '正在布置鹅塘…');
+    retry.hidden = true;
+    try {
+      await Promise.all([loadPondAsset(pond.dataset.css,'link'), loadPondAsset(pond.dataset.js,'script')]);
+      if (pond.open) await site.openPond();
+    } catch {
+      status.textContent = text('Could not load the pond.', '鹅塘加载失败。');
+      retry.hidden = false;
+    } finally {
+      loadingPond = false;
+    }
+  }
+  pond.addEventListener('showactivity', openPond);
+  $('#pond-retry').addEventListener('click', openPond);
   all('[data-dialog]').forEach(b => b.addEventListener('click', () => {
     const modal = document.getElementById(b.dataset.dialog);
     modal.showModal();
@@ -280,4 +315,15 @@
     });
   });
   renderPage();
+  // A shared link may open the pond directly. Ordinary visits stay on the profile.
+  function openLinkedPond() {
+    if (location.hash === '#pond' && !pond.open) $('[data-dialog=pond]').click();
+  }
+  window.addEventListener('hashchange', openLinkedPond);
+  pond.addEventListener('close', () => {
+    if (location.hash === '#pond' && location.protocol.startsWith('http')) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
+  openLinkedPond();
 })();

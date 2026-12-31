@@ -8,7 +8,7 @@ window.profile = {
     role: "Postdoctoral Researcher",
     affiliation: "College of Computer Science and Technology, National University of Defense Technology",
     interests: ["Long Video Understanding", "Vision–Language Reasoning", "Embodied AI", "Multimodal Safety"],
-    cv: "home/Xichen_Tan_CV.pdf?v=c8b5038b"
+    cv: "home/Xichen_Tan_CV.pdf?v=0e6beb12"
   },
   zh: {
     role: "博士后",

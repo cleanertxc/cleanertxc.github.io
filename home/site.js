@@ -172,7 +172,6 @@
     const label = element('span', 'venue', paper.shortVenue + ' ' + paper.year);
     label.title = paper.venue;
     meta.append(label);
-    if (paper.accepted) meta.append(element('span', 'flag', text('Accepted','已录用')));
     if (paper.role) {
       const role = paper.role === 'Co-first author' ? '共同第一作者' : '共同通讯作者';
       meta.append(element('span', 'flag', text(paper.role,role)));

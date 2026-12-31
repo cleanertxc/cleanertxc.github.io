@@ -12,7 +12,6 @@ window.publications = [
       "en": "DCGS pipeline for controllable 3D stylization",
       "zh": "DCGS 可控三维风格迁移框架"
     },
-    "accepted": true,
     "role": "Co-corresponding author"
   },
   {
@@ -28,7 +27,6 @@ window.publications = [
       "en": "RoboTopo framework for inferring communication topology in multi-robot systems",
       "zh": "RoboTopo 多机器人系统通信拓扑推断框架"
     },
-    "accepted": true,
     "role": "Co-corresponding author"
   },
   {

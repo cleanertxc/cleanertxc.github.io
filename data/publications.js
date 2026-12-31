@@ -1,35 +1,5 @@
 window.publications = [
   {
-    "title": "DCGS: Diffusion-Prior-Guided Controllable Style Transfer for 3D Gaussian Splatting",
-    "authors": "Boyu He, Yunfan Ye, Xichen Tan, Zhiping Cai",
-    "venue": "AAAI Conference on Artificial Intelligence",
-    "shortVenue": "AAAI",
-    "year": 2027,
-    "url": "https://arxiv.org/abs/2612.12538",
-    "selectedOrder": 5,
-    "figure": {
-      "file": "dcgs.webp", "thumb": "dcgs-thumb.webp", "number": 2,
-      "en": "DCGS pipeline for controllable 3D stylization",
-      "zh": "DCGS 可控三维风格迁移框架"
-    },
-    "role": "Co-corresponding author"
-  },
-  {
-    "title": "RoboTopo: Inferring Hidden Communication Topology in LLM-Controlled Multi-Robot Systems",
-    "authors": "Zhen Huang, Weijia Shi, Yifan Yang, Weishang Wu, Xichen Tan, Zhihuang Liu, Zhiping Cai",
-    "venue": "International Conference on Learning Representations",
-    "shortVenue": "ICLR",
-    "year": 2027,
-    "url": "https://openreview.net/forum?id=Cifw49ooSU",
-    "selectedOrder": 6,
-    "figure": {
-      "file": "robotopo.webp", "thumb": "robotopo-thumb.webp", "number": 1,
-      "en": "RoboTopo framework for inferring communication topology in multi-robot systems",
-      "zh": "RoboTopo 多机器人系统通信拓扑推断框架"
-    },
-    "role": "Co-corresponding author"
-  },
-  {
     "title": "ALLVB: All-in-One Long Video Understanding Benchmark",
     "authors": "Xichen Tan, Yuanjing Luo, Yunfan Ye, Fang Liu, Zhiping Cai",
     "venue": "AAAI Conference on Artificial Intelligence",
@@ -86,6 +56,36 @@ window.publications = [
       "zh": "用于视频情节分割的 CiT 框架"
     },
     "role": "Co-first author"
+  },
+  {
+    "title": "DCGS: Diffusion-Prior-Guided Controllable Style Transfer for 3D Gaussian Splatting",
+    "authors": "Boyu He, Yunfan Ye, Xichen Tan, Zhiping Cai",
+    "venue": "AAAI Conference on Artificial Intelligence",
+    "shortVenue": "AAAI",
+    "year": 2027,
+    "url": "https://arxiv.org/abs/2612.12538",
+    "selectedOrder": 5,
+    "figure": {
+      "file": "dcgs.webp", "thumb": "dcgs-thumb.webp", "number": 2,
+      "en": "DCGS pipeline for controllable 3D stylization",
+      "zh": "DCGS 可控三维风格迁移框架"
+    },
+    "role": "Co-corresponding author"
+  },
+  {
+    "title": "RoboTopo: Inferring Hidden Communication Topology in LLM-Controlled Multi-Robot Systems",
+    "authors": "Zhen Huang, Weijia Shi, Yifan Yang, Weishang Wu, Xichen Tan, Zhihuang Liu, Zhiping Cai",
+    "venue": "International Conference on Learning Representations",
+    "shortVenue": "ICLR",
+    "year": 2027,
+    "url": "https://openreview.net/forum?id=Cifw49ooSU",
+    "selectedOrder": 6,
+    "figure": {
+      "file": "robotopo.webp", "thumb": "robotopo-thumb.webp", "number": 1,
+      "en": "RoboTopo framework for inferring communication topology in multi-robot systems",
+      "zh": "RoboTopo 多机器人系统通信拓扑推断框架"
+    },
+    "role": "Co-corresponding author"
   },
   {
     "title": "ArtFlow: Flow-Based Watermarking for High-Quality Artwork Images Protection",

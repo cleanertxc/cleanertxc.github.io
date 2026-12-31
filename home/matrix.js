@@ -6,7 +6,7 @@
   if (!ctx) return;
   const media = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   const main = document.querySelector('main');
-  const dx = 38, dy = 17, radius = 124;
+  const dx = 38, dy = 17, radius = 190;
   let cells = [], textBoxes = [];
   let pointer, painted, frame = 0;
   let enabled = site.saved.get('motion') !== 'off';
@@ -38,13 +38,11 @@
     }
     return gap / 14;
   }
-  function paint(cell, intensity) {
-    const { x, y, base, value, color } = cell;
+  // Vary only the opacity of the digits. The gaps always stay transparent.
+  function paint({x, y, base, label}, intensity) {
     if (!intensity && !base) return;
-    ctx.fillStyle = intensity ? color : '#316c63';
     ctx.globalAlpha = base + intensity * (1 - base);
-    const number = value + Math.sign(value) * 0.69 * intensity;
-    ctx.fillText(number.toFixed(2), x + 14, y);
+    ctx.fillText(label, x + 14, y);
   }
   function reset() {
     cancelAnimationFrame(frame);
@@ -62,6 +60,7 @@
     canvas.height = Math.round(h * scale);
     ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
     ctx.font = '10px ui-monospace, Consolas, "Liberation Mono", monospace';
+    ctx.fillStyle = '#073d35';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     const margin = main.getBoundingClientRect().left;
@@ -72,12 +71,10 @@
         // A stable, gently varying field in the margins, even after a resize.
         const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
         const noise = seed - Math.floor(seed);
-        const value = (noise - 0.5) * 0.56;
+        const label = ((noise - 0.5) * 0.56).toFixed(2);
         const edge = Math.min(1, Math.max(0, (margin - Math.min(x, w-x) + 10) / 105));
-        const wave = Math.cos(y / 79 + Math.sin(x / 108) * 2);
-        const base = edge * (0.045 + Math.abs(value) * 0.07 + 0.02 * wave ** 8);
-        const color = noise > 0.89 ? '#6b4726' : value > 0 ? '#003c32' : '#123942';
-        const cell = { x, y, value, base, color };
+        const base = edge * 0.065;
+        const cell = { x, y, label, base };
         row.push(cell);
         if (base) paint(cell, 0);
       }
@@ -94,15 +91,6 @@
     const right = Math.min(cells[0].length, Math.ceil((x+radius)/dx));
     const bottom = Math.min(cells.length, Math.ceil((y+radius)/dy));
     ctx.clearRect(left*dx, top*dy, (right-left)*dx, (bottom-top)*dy);
-    if (focused) {
-      const shade = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      shade.addColorStop(0, 'rgba(0, 77, 64, 0.12)');
-      shade.addColorStop(0.55, 'rgba(0, 77, 64, 0.035)');
-      shade.addColorStop(1, 'rgba(0, 77, 64, 0)');
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = shade;
-      ctx.fillRect(x-radius, y-radius, 2*radius, 2*radius);
-    }
     const offset = scrollY;
     for (let r = top; r < bottom; r++) {
       for (let c = left; c < right; c++) {

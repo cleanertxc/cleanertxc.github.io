@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <style>
+  @media (prefers-color-scheme:dark){g{stroke:#76dcc0}svg>path{fill:#76dcc0}}
+ </style>
  <g fill="none" stroke="#196655" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
  <path d="M8 26H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h19a2 2 0 0 1 2 2v2"/>
  <rect x="10" y="12" width="23" height="19" rx="3"/></g>

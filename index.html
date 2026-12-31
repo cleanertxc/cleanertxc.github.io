@@ -5,16 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xichen Tan · 谭熙晨</title>
   <meta name="description" content="Xichen Tan (谭熙晨), postdoctoral researcher at the College of Computer Science and Technology, National University of Defense Technology. Long video understanding, vision-language reasoning, embodied AI and multimodal safety.">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="home/media/mark.svg" type="image/svg+xml">
+  <script>
+    // Choose the palette before the first paint, even when it overrides the OS.
+    const siteTheme = (() => {
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const tint = document.querySelector('meta[name="theme-color"]');
+      function apply(value) {
+        const mode = value === 'light' || value === 'dark' ? value : 'system';
+        const dark = mode === 'system' ? system.matches : mode === 'dark';
+        root.dataset.themeMode = mode;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        tint.content = dark ? '#101817' : '#ffffff';
+      }
+      let saved;
+      try { saved = localStorage.getItem('xt:theme'); } catch {}
+      apply(saved);
+      system.addEventListener('change', () => {
+        if (root.dataset.themeMode === 'system') apply('system');
+      });
+      return { apply };
+    })();
+  </script>
+  <link rel="icon" href="home/media/mark.svg?v=4fbb8a53" type="image/svg+xml">
   <link rel="canonical" href="https://xichentan.com/">
-  <link rel="stylesheet" href="home/site.css?v=216d37fb">
-  <link rel="stylesheet" href="home/break.css">
+  <link rel="stylesheet" href="home/site.css?v=3e57ba2a">
+  <link rel="stylesheet" href="home/break.css?v=e85bad32">
   <script src="data/profile.js?v=402c5c15" defer></script>
   <script src="data/publications.js?v=ca278ddc" defer></script>
   <script src="data/patents.js" defer></script>
-  <script src="home/site.js?v=9467a3fe" defer></script>
-  <script src="home/matrix.js?v=23789361" defer></script>
+  <script src="home/site.js?v=0f8b4043" defer></script>
+  <script src="home/matrix.js?v=9ae16d30" defer></script>
   <script src="home/fortune.js" defer></script>
   <script src="home/shutter.js" defer></script>
   <script src="data/visit-regions.js?v=cd547fdb" defer></script>
@@ -23,6 +46,9 @@
 <body id="top">
   <canvas id="matrix" aria-hidden="true" hidden></canvas>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.4A9.3 9.3 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/></symbol>
+    <symbol id="system" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 1.5v2M4.5 4.5 6 6M1.5 12h2M4.5 19.5 6 18M12 20.5v2M18 18l1.5 1.5M20.5 12h2M18 6l1.5-1.5"/></symbol>
     <symbol id="goose" viewBox="0 0 24 24"><path d="M18.6 8.5c-2.6.5-2.1 3.2-.6 5 1 1.3.7 3.6-.8 4.8-3.3 2.6-10.9 1.8-13.5-2.3L2 12.4c3 1.4 5.1-.9 8.1-.3 1.8.3 2.2-1.2 2-3.4-.4-3.4 1.5-6.4 4.5-5.8 1.4.3 2.1 1.3 2.4 2.5L22 7l-3.4 1.5Z"/><path d="M7.4 15.4q2.4 1.9 5 .4M16.4 5.9h.06"/></symbol>
     <symbol id="camera" viewBox="0 0 24 24"><path d="M5 6.7h2.2L9 4h6l1.8 2.7H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.7a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
@@ -38,7 +64,7 @@
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H4a1 1 0 0 0-1 1v11h1"/></symbol>
   </svg>
   <header class="header"><div class="wrap mast">
-    <a href="#top" class="wordmark"><img width="30" height="30" src="home/media/mark.svg" alt="">Xichen Tan</a>
+    <a href="#top" class="wordmark"><img width="30" height="30" src="home/media/mark.svg?v=4fbb8a53" alt="">Xichen Tan</a>
     <nav aria-label="Navigation">
       <a href="#papers" data-zh="论文">Publications</a>
       <a href="#patents" data-zh="专利">Patents</a>
@@ -46,7 +72,26 @@
       <a href="#service" data-zh="学术服务">Service</a>
       <a href="archives/index.html" data-zh="博客">Blog</a>
     </nav>
-    <button class="language" id="language" type="button">中文</button>
+    <div class="preferences">
+      <div class="theme-picker" hidden>
+        <button id="theme-button" type="button" aria-haspopup="menu" aria-controls="theme-menu" aria-expanded="false" aria-label="Theme">
+          <svg aria-hidden="true"><use class="light-icon" href="#sun"/><use class="dark-icon" href="#moon"/></svg>
+          <svg class="chevron" aria-hidden="true" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg>
+        </button>
+        <div id="theme-menu" role="menu" aria-label="Theme" hidden>
+          <button type="button" role="menuitemradio" data-theme-option="system" aria-checked="true" tabindex="-1">
+            <svg aria-hidden="true"><use href="#system"/></svg><span data-zh="跟随系统">System</span><svg aria-hidden="true"><use href="#check"/></svg>
+          </button>
+          <button type="button" role="menuitemradio" data-theme-option="light" aria-checked="false" tabindex="-1">
+            <svg aria-hidden="true"><use href="#sun"/></svg><span data-zh="浅色">Light</span><svg aria-hidden="true"><use href="#check"/></svg>
+          </button>
+          <button type="button" role="menuitemradio" data-theme-option="dark" aria-checked="false" tabindex="-1">
+            <svg aria-hidden="true"><use href="#moon"/></svg><span data-zh="深色">Dark</span><svg aria-hidden="true"><use href="#check"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="language" id="language" type="button">中文</button>
+    </div>
   </div></header>
   <main class="wrap">
     <section class="profile" aria-labelledby="name">
@@ -195,7 +240,7 @@
       <button id="shutter" type="button" class="primary"></button>
     </div>
   </dialog>
-  <dialog id="pond" aria-labelledby="pond-heading" data-css="home/pond.css?v=83096f63" data-js="home/pond.js?v=8c0c1668">
+  <dialog id="pond" aria-labelledby="pond-heading" data-css="home/pond.css?v=61575331" data-js="home/pond.js?v=8c0c1668">
     <div class="dialog-head">
       <h2 id="pond-heading" data-zh="鹅塘三消">Goose Pond</h2>
       <button type="button" id="pond-sound" aria-pressed="false" hidden>

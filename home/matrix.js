@@ -60,7 +60,7 @@
     canvas.height = Math.round(h * scale);
     ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
     ctx.font = '10px ui-monospace, Consolas, "Liberation Mono", monospace';
-    ctx.fillStyle = '#073d35';
+    ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     const margin = main.getBoundingClientRect().left;
@@ -141,6 +141,8 @@
   document.addEventListener('visibilitychange', reset);
   document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('toggle', reset));
   media.addEventListener('change', configure);
+  // Canvas pixels need repainting even when the pointer is stationary.
+  new MutationObserver(layout).observe(document.documentElement, {attributeFilter:['data-theme']});
   window.addEventListener('resize', layout);
   new ResizeObserver(() => {
     if (canvas.hidden) return;

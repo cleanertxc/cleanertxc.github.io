@@ -1,35 +1,60 @@
 :root {
+  color-scheme:light; --page:#fff; --panel:#fff; --hover:#004739;
   --ink:#192929; --text:#314241; --dim:#5b6b6c; --line:#dce4e1; --accent:#006a56; --subtle:#eff6f3;
   --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
   font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-  color:var(--text); background:#fff; scrollbar-gutter:stable;
+  color:var(--text); background:var(--page); scrollbar-gutter:stable;
 }
 * {box-sizing:border-box}
 body,p,h1,h2,h3,ul{margin:0}
 body{isolation:isolate}
-#matrix{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+#matrix{color:#073d35;position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 #motion{display:inline-flex;align-items:center;gap:8px;min-height:34px}
 #motion::after{content:"";width:25px;height:15px;border-radius:10px;background:radial-gradient(circle 5px at 7.5px center,white 95%,transparent 100%),#879898}
-#motion[aria-pressed=true]::after{background:radial-gradient(circle 5px at 17.5px center,white 95%,transparent 100%),var(--accent)}
+#motion[aria-pressed=true]::after{background:radial-gradient(circle 5px at 17.5px center,var(--page) 95%,transparent 100%),var(--accent)}
 h1,h2,h3,strong{color:var(--ink)}
 button,a{touch-action:manipulation}
 button{appearance:none;color:inherit;font:inherit;background:transparent;border:0;padding:0;cursor:pointer}
 a{color:var(--accent);text-decoration:none}
-a:hover,button:hover{color:#004739}
+a:hover,button:hover{color:var(--hover)}
 a:hover{text-decoration:underline;text-underline-offset:.2em}
 button:focus-visible,a:focus-visible{outline:3px solid #299a81;outline-offset:4px;border-radius:4px}
 svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .icons{width:0;height:0;position:absolute;overflow:hidden}
 .wrap{width:min(940px,100% - 88px);margin:auto}
-.header{border-bottom:1px solid var(--line);background:white}
+.header{border-bottom:1px solid var(--line);background:var(--page)}
 .mast,.wordmark,nav,.links,.links a,.extras,.extras button,footer,footer a,.filters,.section-head,.paper-links,.paper-links a{display:flex;align-items:center}
 .mast{height:74px;gap:32px}
 .wordmark{color:var(--ink);font-size:18px;font-weight:650;gap:10px;letter-spacing:-.045em;margin-right:auto}
 .wordmark:hover{text-decoration:none}
 nav{gap:30px;font-size:14px}
 nav a{padding:10px 0;color:var(--text)}
-.language{font-size:14px;font-weight:500;color:var(--accent);position:relative;min-height:44px}
-.language:before{position:absolute;top:calc(50% - 8px);left:-16px;content:"";height:16px;border-left:1px solid var(--line)}
+.preferences{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:89px}
+.language{font-size:14px;font-weight:500;color:var(--accent);min-height:44px;min-width:34px}
+.preferences:before{position:absolute;top:calc(50% - 8px);left:-16px;content:"";height:16px;border-left:1px solid var(--line)}
+.theme-picker{position:relative;-webkit-tap-highlight-color:transparent}
+#theme-button{
+  display:flex;align-items:center;justify-content:center;gap:4px;min-width:45px;min-height:42px;
+  border-radius:9px;color:var(--accent)
+}
+#theme-button:hover,#theme-button[aria-expanded=true]{background:var(--subtle)}
+#theme-button svg{width:19px;height:19px}
+#theme-button .chevron{width:11px;height:11px;stroke-width:1.45}
+#theme-button[aria-expanded=true] .chevron{transform:rotate(180deg)}
+:root:not([data-theme=dark]) .dark-icon,[data-theme=dark] .light-icon{display:none}
+#theme-menu{
+  z-index:5;position:absolute;top:calc(100% + 5px);right:0;
+  border:1px solid var(--line);border-radius:13px;padding:5px;width:156px;background:var(--panel);
+  box-shadow:0 9px 28px #061f1921,0 2px 6px #061f190a;
+}
+#theme-menu button{
+  width:100%;display:flex;align-items:center;gap:10px;min-height:41px;padding:4px 10px;
+  font-size:14px;border-radius:8px;white-space:nowrap;color:var(--text);
+}
+#theme-menu button:hover,#theme-menu button:focus-visible{background:var(--subtle);outline-offset:-2px}
+#theme-menu button[aria-checked=true]{color:var(--accent);font-weight:600}
+#theme-menu svg:last-child{margin-left:auto;stroke-width:2.3}
+#theme-menu button[aria-checked=false] svg:last-child{visibility:hidden}
 section{scroll-margin-top:20px}
 .profile{
   display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,17vw,176px);
@@ -109,7 +134,7 @@ h2{font:500 32px/1.28 var(--serif);letter-spacing:-.032em}
   display:grid;grid-template-columns:1fr min(44%,384px);gap:20px;
   align-items:center;border-top:1px solid var(--line);padding:21px 0;
 }
-.visitor-info{background:#fff}
+.visitor-info{background:var(--page)}
 #visit-count{font-size:15px;margin:9px 0 6px;font-variant-numeric:tabular-nums}
 #visit-count button{display:inline-flex;align-items:center;gap:10px;min-height:32px}
 #visit-count button::after{content:"";width:6px;height:6px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
@@ -121,7 +146,7 @@ h2{font:500 32px/1.28 var(--serif);letter-spacing:-.032em}
 #visit-list li{display:flex;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
 #visit-list span{font-variant-numeric:tabular-nums;color:var(--accent)}
 .visitor-source{font-size:12.5px;color:var(--dim);text-wrap:pretty}
-.visitor-map{position:relative;background:#fff}
+.visitor-map{position:relative;background:var(--page)}
 .visitor-map img{display:block;width:100%;height:auto}
 .visit-point{
   position:absolute;transform:translate(-50%,-50%);display:grid;grid-template:100% / 100%;place-items:center;
@@ -129,12 +154,12 @@ h2{font:500 32px/1.28 var(--serif);letter-spacing:-.032em}
 }
 .visit-point::before{
   content:"";width:clamp(4px,85%,var(--diameter));aspect-ratio:1;border-radius:50%;pointer-events:none;
-  background:var(--accent);box-shadow:0 0 0 1.25px white;
+  background:var(--accent);box-shadow:0 0 0 1.25px var(--page);
 }
 .visit-point:is(:focus,:hover){z-index:1}
 .visit-point:is(:focus,:hover)::after{
   content:attr(aria-label);position:absolute;bottom:100%;pointer-events:none;
-  font:500 12px/1.5 system-ui,sans-serif;background:var(--ink);color:white;
+  font:500 12px/1.5 system-ui,sans-serif;background:var(--ink);color:var(--page);
   width:max-content;max-width:min(160px,48vw);overflow-wrap:anywhere;text-wrap:balance;border-radius:4px;padding:4px 8px;
 }
 .visit-point[data-edge=left]::after{left:0}
@@ -161,8 +186,9 @@ footer a{gap:3px}
 @media(max-width:680px){
   .wrap{width:calc(100% - 40px)}
   .mast{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:6px}
-  .language{grid-column:2;grid-row:1;min-width:43px;text-align:right}
-  .language:before{display:none}
+  .preferences{grid-column:2;grid-row:1;gap:4px}
+  .language{min-width:40px;text-align:right}
+  .preferences:before{display:none}
   nav{grid-row:2;grid-column:1/-1;gap:10px;justify-content:space-between;max-width:402px;font-size:13.5px}
   .profile{grid-template-columns:1fr 22%;column-gap:12px;padding:33px 0 29px}
   .portrait{grid-row:1;align-self:center;max-width:114px;justify-self:end}
@@ -260,4 +286,28 @@ footer a{gap:3px}
 @media(max-width:309px){
   .extras button svg,.extras .divider{display:none}
   .extras{justify-content:space-between}
+}
+
+
+/* The browser owns the preference. Keep printouts on white paper. */
+
+@media screen{
+  :root[data-theme=dark]{
+    color-scheme:dark; --page:#101817; --panel:#192421;
+    --ink:#e9f2ef; --text:#cedbd6; --dim:#abbeb8; --line:#344642;
+    --accent:#76dcc0; --hover:#aff2df; --subtle:#293b36;
+  }
+  :where([data-theme=dark]) ::selection{background:#26604e;color:#f4fffa}
+  :where([data-theme=dark]) #matrix{color:#77bead}
+  :where([data-theme=dark]) .name h1{color:#eff8f4}
+  :where([data-theme=dark]) .portrait{filter:brightness(.9)}
+  :where([data-theme=dark]) .extras button:first-child svg{color:#efb968}
+  :where([data-theme=dark]) .extras [data-dialog=pond] svg{color:var(--accent)}
+  :where([data-theme=dark]) .work,
+  :where([data-theme=dark]) .history li{border-bottom-color:#2a3936}
+  /* Soften white thumbnails only. Full-size figures retain their original colors. */
+  :where([data-theme=dark]) .paper-figure{filter:brightness(.84);border-color:#dce4e1}
+  :where([data-theme=dark]) .paper-figure svg{background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+  :where([data-theme=dark]) .paper-figure:is(:hover,:focus-visible){filter:none;border-color:var(--accent)}
+  :where([data-theme=dark]) .visitor-map img{opacity:.48}
 }

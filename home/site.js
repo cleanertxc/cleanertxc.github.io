@@ -232,12 +232,70 @@
     });
     $('#patent-list').replaceChildren(...rows);
   }
+  const themePicker = $('.theme-picker');
+  const themeButton = $('#theme-button');
+  const themeMenu = $('#theme-menu');
+  const themeOptions = all('[data-theme-option]');
+  function renderTheme() {
+    const mode = document.documentElement.dataset.themeMode;
+    const title = text('Theme', '主题');
+    themeMenu.setAttribute('aria-label', title);
+    for (const option of themeOptions) {
+      const active = option.dataset.themeOption === mode;
+      option.setAttribute('aria-checked', String(active));
+      if (active) {
+        themeButton.title = title + ' · ' + option.textContent.trim();
+        themeButton.setAttribute('aria-label', themeButton.title);
+      }
+    }
+    themePicker.hidden = false;
+  }
+  function toggleThemeMenu(show, focus = false) {
+    themeMenu.hidden = !show;
+    themeButton.setAttribute('aria-expanded', String(show));
+    if (show) themeMenu.querySelector('[aria-checked=true]').focus({preventScroll:true});
+    else if (focus) themeButton.focus({preventScroll:true});
+  }
+  themeButton.addEventListener('click', () => toggleThemeMenu(themeMenu.hidden));
+  themeButton.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      toggleThemeMenu(true);
+    }
+  });
+  themeMenu.addEventListener('keydown', e => {
+    const i = themeOptions.indexOf(document.activeElement), n = themeOptions.length;
+    const positions = {ArrowDown:(i+1)%n, ArrowUp:(i+n-1)%n, Home:0, End:n-1};
+    if (e.key === 'Escape' || (e.key === 'Tab' && e.shiftKey)) toggleThemeMenu(false, true);
+    else if (Object.hasOwn(positions,e.key)) themeOptions[positions[e.key]].focus({preventScroll:true});
+    else return;
+    e.preventDefault();
+  });
+  themeOptions.forEach(option => option.addEventListener('click', () => {
+    const choice = option.dataset.themeOption;
+    siteTheme.apply(choice);
+    saved.set('theme', choice);
+    renderTheme();
+    toggleThemeMenu(false, true);
+  }));
+  function closeOutside(e) {
+    if (!themeMenu.hidden && !themePicker.contains(e.target)) toggleThemeMenu(false);
+  }
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  window.addEventListener('storage', e => {
+    if (e.key !== 'xt:theme' && e.key !== null) return;
+    siteTheme.apply(e.newValue);
+    renderTheme();
+  });
+
   function renderPage() {
     document.documentElement.lang = text('en','zh-CN');
     document.title = text('Xichen Tan · 谭熙晨', '谭熙晨 · Xichen Tan');
     $('#language').textContent = text('中文', 'EN');
     $('#language').setAttribute('aria-label',text('切换至中文','Switch to English'));
     labels.forEach(([node, en, cn]) => {node.textContent = text(en,cn);});
+    renderTheme();
     const copy = zh ? profile.zh : profile.en;
     for (const field of ['role', 'affiliation']) $('#' + field).textContent = copy[field];
     $('#bio').setAttribute('aria-label', text('Research interests', '研究兴趣'));

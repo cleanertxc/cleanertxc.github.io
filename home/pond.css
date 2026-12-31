@@ -1,7 +1,7 @@
 /* Goose Pond is loaded only while its dialog is requested. */
 #pond{
   width:min(510px,100% - 20px,max(300px,100dvh - 208px));
-  color:#193d39;background:#fff;--edge:18px;
+  color:#193d39;background:var(--panel);--edge:18px;
   -webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;
 }
 #pond .dialog-head{padding:10px 9px 4px calc(var(--edge) + 2px)}
@@ -181,4 +181,37 @@
 }
 @media(prefers-reduced-motion:reduce){
   #pond *,#pond *::before{animation:none!important;transition:none!important}
+}
+
+@media screen{
+  :where([data-theme=dark]) #pond,
+  :where([data-theme=dark]) #pond-help,
+  :where([data-theme=dark]) #pond-recap{color:var(--text)}
+  :where([data-theme=dark]) #pond .dialog-head h2,
+  :where([data-theme=dark]) .pond-hud b,
+  :where([data-theme=dark]) #pond-outcome{color:var(--ink)}
+  :where([data-theme=dark]) #pond-sound,
+  :where([data-theme=dark]) .pond-hud,
+  :where([data-theme=dark]) #pond-again{color:var(--dim)}
+  :where([data-theme=dark]) #pond-level,
+  :where([data-theme=dark]) .pond-actions button{background:#203f36;color:var(--accent)}
+  :where([data-theme=dark]) .pond-actions button:hover:enabled{background:#295345}
+  :where([data-theme=dark]) .pond-actions b{background:var(--page)}
+  :where([data-theme=dark]) #pond-restart{background:var(--subtle);color:var(--text)}
+  :where([data-theme=dark]) #pond-restart:hover:enabled{background:#354a44}
+  :where([data-theme=dark]) .pond-actions button:disabled,
+  :where([data-theme=dark]) #pond-restart:disabled{background:#222e2b;color:#8fa59e}
+  /* Tone down the water and boat, leaving the playable pieces easy to identify. */
+  :where([data-theme=dark]) #pond-water{background-color:#84b8b4;background-blend-mode:multiply}
+  :where([data-theme=dark]) #pond-boat{
+    background:linear-gradient(177deg,#b27b47,#89542e);border-color:#714325;
+    box-shadow:inset 0 2px #cf965e,inset 0 -4px #673e26,0 3px 5px #0002;
+  }
+  :where([data-theme=dark]) #pond-boat>span{
+    background:linear-gradient(#593c2a,#805938);border-color:#593820;
+    box-shadow:inset 0 2px 4px #331d145c,0 1px 0 #dda567;
+  }
+  :where([data-theme=dark]) #pond-boat.tight>span:empty{background:#7d382b;border-color:#ff9c78;box-shadow:inset 0 0 0 2px #ff9c78}
+  :where([data-theme=dark]) #pond-result{background:#071b1bb0}
+  :where([data-theme=dark]) .pond-card{background:var(--panel);box-shadow:0 6px 24px #05131166,0 0 0 1px var(--line)}
 }

@@ -1,5 +1,5 @@
 body:has(dialog[open]){overflow:hidden}
-dialog{color:var(--ink);border:0;border-radius:20px;padding:0;width:min(440px,100% - 26px);max-width:none;max-height:calc(100dvh - 28px);margin:auto;background:white;box-shadow:0 22px 90px #0e2c3133;overscroll-behavior:contain}
+dialog{color:var(--ink);border:0;border-radius:20px;padding:0;width:min(440px,100% - 26px);max-width:none;max-height:calc(100dvh - 28px);margin:auto;background:var(--panel);box-shadow:0 22px 90px #0e2c3133;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(13,34,34,.48)}
 .dialog-head,.ticket-actions,.slip-meta,.scores,.game-copy{display:flex;align-items:center;justify-content:space-between}
 .dialog-head{padding:13px 13px 9px 24px}
@@ -89,4 +89,26 @@ dialog::backdrop{background:rgba(13,34,34,.48)}
   .game-copy,.scores{margin:0;padding:0;font-size:12px}
   .game-copy{flex-wrap:wrap;gap:0}
   .dialog-head{padding-top:4px;padding-bottom:4px}
+}
+
+@media screen{
+  :where([data-theme=dark]) dialog{box-shadow:0 20px 90px #0008,0 0 0 1px var(--line)}
+  :where([data-theme=dark]) dialog::backdrop{background:#030809b8}
+  :where([data-theme=dark]) .x{color:var(--dim)}
+  :where([data-theme=dark]) .x:hover{background:var(--subtle);color:var(--ink)}
+  :where([data-theme=dark]) #figure-view img{background:white}
+  :where([data-theme=dark]) .slip{background:#2c2821;border-color:#514536;color:#f1e6d0}
+  :where([data-theme=dark]) .slip-meta{color:#dfc397}
+  :where([data-theme=dark]) .slip h3{color:#ffb888}
+  :where([data-theme=dark]) .slip .tips{border-color:#554838}
+  :where([data-theme=dark]) .tips b{color:#92dec3}
+  :where([data-theme=dark]) .tips p+p b{color:#ffae87}
+  :where([data-theme=dark]) .dawn img,
+  :where([data-theme=dark]) #viewfinder img{filter:brightness(.8)}
+  :where([data-theme=dark]) #lives{color:#fa947d}
+  :where([data-theme=dark]) #lives .empty{color:#586460}
+  :where([data-theme=dark]) #instructions{color:var(--text)}
+  :where([data-theme=dark]) .primary{background:var(--accent);color:#0b342b}
+  :where([data-theme=dark]) .primary:hover{background:var(--hover);color:#0b342b}
+  :where([data-theme=dark]) #viewfinder.flash:after{background:#b5d6ce}
 }

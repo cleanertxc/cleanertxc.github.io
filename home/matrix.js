@@ -6,48 +6,57 @@
   if (!ctx) return;
   const media = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   const main = document.querySelector('main');
-  const dx = 38, dy = 17, radius = 102, lifetime = 850;
-  const active = new Set();
+  const dx = 38, dy = 17, radius = 124;
   let cells = [], textBoxes = [];
-  let pointer, previous, frame = 0;
+  let pointer, painted, frame = 0;
   let enabled = site.saved.get('motion') !== 'off';
 
-  // Protect individual lines, so the trail can pass through the surrounding space.
+  // Keep the surrounding whitespace interactive without obscuring the text.
   function measureText() {
     textBoxes = [];
     const range = document.createRange();
+    const offset = scrollY;
+    const protect = r => textBoxes.push({
+      left:r.left-17, right:r.right+17, top:r.top+offset-7, bottom:r.bottom+offset+7
+    });
     for (const area of [main, document.querySelector('footer')]) {
+      for (const icon of area.querySelectorAll('svg, .divider')) protect(icon.getBoundingClientRect());
       const nodes = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
       while (nodes.nextNode()) {
         if (!nodes.currentNode.textContent.trim()) continue;
         range.selectNodeContents(nodes.currentNode);
-        for (const r of range.getClientRects()) {
-          textBoxes.push({left:r.left-17, right:r.right+17, top:r.top+scrollY-7, bottom:r.bottom+scrollY+7});
-        }
+        for (const r of range.getClientRects()) protect(r);
       }
     }
   }
+  function clearance(x, pageY) {
+    let gap = 14;
+    for (const box of textBoxes) {
+      const distance = Math.max(box.left-x, x-box.right, box.top-pageY, pageY-box.bottom);
+      if (distance <= 0) return 0;
+      gap = Math.min(gap, distance);
+    }
+    return gap / 14;
+  }
   function paint(cell, intensity) {
     const { x, y, base, value, color } = cell;
-    ctx.clearRect(x - dx/2, y - dy/2, dx, dy);
     if (!intensity && !base) return;
     ctx.fillStyle = intensity ? color : '#316c63';
-    ctx.globalAlpha = base + intensity * (0.85 - base);
+    ctx.globalAlpha = base + intensity * (1 - base);
     const number = value + Math.sign(value) * 0.69 * intensity;
     ctx.fillText(number.toFixed(2), x + 14, y);
   }
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
-    pointer = previous = null;
-    for (const cell of active) paint(cell, 0);
-    active.clear();
+    if (painted) redrawArea(painted, false);
+    pointer = painted = null;
   }
   function layout() {
     if (canvas.hidden) return;
-    reset();
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
+    painted = null;
     const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(8000000 / (w*h)));
     canvas.width = Math.round(w * scale);
     canvas.height = Math.round(h * scale);
@@ -66,59 +75,58 @@
         const value = (noise - 0.5) * 0.56;
         const edge = Math.min(1, Math.max(0, (margin - Math.min(x, w-x) + 10) / 105));
         const wave = Math.cos(y / 79 + Math.sin(x / 108) * 2);
-        const base = edge * (0.05 + Math.abs(value) * 0.15 + 0.052 * wave ** 8);
-        const color = noise > 0.89 ? '#b06b1f' : value > 0 ? '#00735c' : '#206d78';
-        const cell = { x, y, value, base, color, intensity:0 };
+        const base = edge * (0.045 + Math.abs(value) * 0.07 + 0.02 * wave ** 8);
+        const color = noise > 0.89 ? '#6b4726' : value > 0 ? '#003c32' : '#123942';
+        const cell = { x, y, value, base, color };
         row.push(cell);
         if (base) paint(cell, 0);
       }
       cells.push(row);
     }
     measureText();
+    scheduleDraw();
   }
-  function highlight(x, y, now, strength) {
-    for (let r = Math.max(0, Math.floor((y-radius)/dy)); r < cells.length && r*dy <= y+radius; r++) {
-      const row = cells[r];
-      for (let c = Math.max(0, Math.floor((x-radius)/dx)); c < row.length && c*dx <= x+radius; c++) {
-        const cell = row[c];
-        const distance = Math.hypot(cell.x-x, cell.y-y) / radius;
-        if (distance >= 1) continue;
-        const peak = strength * (1 - distance * distance) ** 2;
-        if (active.has(cell) && peak < cell.intensity) continue;
-        cell.peak = peak;
-        cell.start = now;
-        cell.intensity = peak;
-        active.add(cell);
+  // Repaint complete cells, so moving the pointer leaves no dark trail.
+  function redrawArea({x, y}, focused) {
+    if (!cells.length) return;
+    const left = Math.max(0, Math.floor((x-radius)/dx));
+    const top = Math.max(0, Math.floor((y-radius)/dy));
+    const right = Math.min(cells[0].length, Math.ceil((x+radius)/dx));
+    const bottom = Math.min(cells.length, Math.ceil((y+radius)/dy));
+    ctx.clearRect(left*dx, top*dy, (right-left)*dx, (bottom-top)*dy);
+    if (focused) {
+      const shade = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      shade.addColorStop(0, 'rgba(0, 77, 64, 0.12)');
+      shade.addColorStop(0.55, 'rgba(0, 77, 64, 0.035)');
+      shade.addColorStop(1, 'rgba(0, 77, 64, 0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = shade;
+      ctx.fillRect(x-radius, y-radius, 2*radius, 2*radius);
+    }
+    const offset = scrollY;
+    for (let r = top; r < bottom; r++) {
+      for (let c = left; c < right; c++) {
+        const cell = cells[r][c];
+        const distance = focused ? Math.hypot(cell.x-x, cell.y-y) / radius : 1;
+        if (distance >= 1) {
+          paint(cell, 0);
+          continue;
+        }
+        const intensity = 1 - distance * distance * (3 - 2 * distance);
+        paint(cell, intensity * clearance(cell.x, cell.y + offset));
       }
     }
   }
-  function draw(now) {
+  function draw() {
     frame = 0;
     if (document.querySelector('dialog[open]')) return reset();
-    if (pointer) {
-      const {x,y} = pointer;
-      const from = previous && now - previous.time < 100 ? previous : pointer;
-      // Fill short gaps between events without drawing a line across a whole screen.
-      const steps = Math.max(1, Math.ceil(Math.hypot(x-from.x,y-from.y)/24));
-      for (let i=0; i<Math.min(steps, 7); i++) {
-        highlight(x+(from.x-x)*i/steps, y+(from.y-y)*i/steps, now, 1 - i/7);
-      }
-      previous = {x,y,time:now};
-      pointer = null;
-    }
-    for (const cell of active) {
-      const y = cell.y + scrollY;
-      const overText = textBoxes.some(r => y > r.top && y < r.bottom && cell.x > r.left && cell.x < r.right);
-      cell.intensity = cell.peak * Math.max(0, 1-(now-cell.start)/lifetime) ** 2;
-      if (cell.intensity < 0.008) {
-        active.delete(cell);
-        paint(cell, 0);
-      } else {
-        paint(cell, cell.intensity * (overText ? 0.055 : 1));
-      }
-    }
-    // No animation loop at rest.
-    if (active.size) frame = requestAnimationFrame(draw);
+    if (painted) redrawArea(painted, false);
+    redrawArea(pointer, true);
+    painted = pointer;
+  }
+  // A stationary cursor keeps its contrast without a continuous animation loop.
+  function scheduleDraw() {
+    if (pointer && !frame) frame = requestAnimationFrame(draw);
   }
   function configure() {
     reset();
@@ -133,16 +141,23 @@
     configure();
   });
   window.addEventListener('pointermove', event => {
-    if (canvas.hidden || event.pointerType === 'touch' || event.buttons || document.hidden) return;
+    if (canvas.hidden || document.hidden) return;
+    if (event.pointerType === 'touch' || event.buttons) return reset();
     pointer = {x:event.clientX, y:event.clientY};
-    if (!frame) frame = requestAnimationFrame(draw);
+    scheduleDraw();
   }, {passive:true});
-  document.documentElement.addEventListener('pointerleave', () => { pointer = previous = null; });
+  document.documentElement.addEventListener('pointerleave', reset);
+  window.addEventListener('pointercancel', reset);
   window.addEventListener('blur', reset);
-  window.addEventListener('scroll', reset, {passive:true});
+  window.addEventListener('scroll', scheduleDraw, {passive:true});
   document.addEventListener('visibilitychange', reset);
+  document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('toggle', reset));
   media.addEventListener('change', configure);
   window.addEventListener('resize', layout);
-  new ResizeObserver(() => { if (!canvas.hidden) measureText(); }).observe(main);
+  new ResizeObserver(() => {
+    if (canvas.hidden) return;
+    measureText();
+    scheduleDraw();
+  }).observe(main);
   configure();
 })();

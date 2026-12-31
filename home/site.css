@@ -39,7 +39,9 @@ section{scroll-margin-top:20px}
 .alias{font-size:24px;color:var(--dim);letter-spacing:.06em;white-space:nowrap;font-weight:400;margin-left:10px}
 #role{font-weight:550;color:var(--ink);font-size:18px;line-height:1.35;margin-top:16px}
 #affiliation{font-size:16px;margin-top:5px;color:var(--dim);text-wrap:balance}
-.bio{margin:19px 0 17px;line-height:1.68;text-wrap:pretty;overflow-wrap:anywhere}
+.bio{display:flex;flex-wrap:wrap;gap:4px 16px;margin:19px 0 17px;padding:0;list-style:none;font-size:15px}
+.bio li{display:flex;align-items:center;gap:7px}
+.bio li::before{content:"";width:4px;height:4px;flex:none;border-radius:50%;background:var(--accent)}
 .portrait{grid-row:1/4;grid-column:2;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:12px;align-self:center;display:block}
 .links{flex-wrap:wrap;column-gap:22px;row-gap:5px;grid-column:1}
 .cv-links{display:flex;align-items:center;column-gap:inherit}
@@ -142,8 +144,11 @@ footer a{gap:3px}
 :lang(zh-CN) .profile .name h1{font-size:48px;font-weight:600;letter-spacing:.02em}
 :lang(zh-CN) .profile .alias{font-size:28px;letter-spacing:-.04em}
 :lang(zh-CN) main h2{font-size:26px;font-weight:600;letter-spacing:.02em}
-:lang(zh-CN) .bio{line-height:1.9}
+:lang(zh-CN) .bio{font-size:16px;column-gap:22px}
 [hidden]{display:none!important}
+@media(max-width:1010px){
+  html:lang(en) .bio{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:start;column-gap:24px}
+}
 @media(max-width:850px){
   .wrap{width:calc(100% - 58px)}
   .mast{gap:26px}nav{gap:19px}
@@ -164,7 +169,10 @@ footer a{gap:3px}
   .name h1,:lang(zh-CN) .profile .name h1{font-size:clamp(30px,7.3vw,42px)}
   .alias,:lang(zh-CN) .profile .alias{font-size:clamp(15px,3.8vw,20px);margin-left:4px}
   #role{font-size:15px;margin-top:12px}#affiliation{font-size:14px;line-height:1.5}
-  .bio{grid-column:1/-1;font-size:15px;margin:17px 0 14px}
+  .bio{grid-column:1/-1;margin:17px 0 14px}
+  html:lang(en) .bio{font-size:clamp(12px,calc(5vw - 5px),15px);column-gap:clamp(10px,calc(10vw - 24px),24px)}
+  html:lang(en) .bio li{gap:5px;letter-spacing:-.012em}
+  html:lang(zh-CN) .bio{font-size:15px}
   .links{gap:4px 17px}
   .links a,.extras button{min-height:34px;font-size:13.5px}
   .links svg,.extras svg{width:15px;height:15px}
@@ -195,6 +203,9 @@ footer a{gap:3px}
   #visitors{grid-template-columns:1fr;gap:16px;padding:26px 0 22px}
   .visitor-map{width:min(100%,384px);justify-self:center}
   #visit-count{margin:7px 0 4px;font-size:14px}
+}
+@media(max-width:480px){
+  html:lang(zh-CN) .bio{display:grid;grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:370px){
   .wrap{width:calc(100% - 32px)}

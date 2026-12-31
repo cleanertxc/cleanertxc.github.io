@@ -239,7 +239,9 @@
     $('#language').setAttribute('aria-label',text('切换至中文','Switch to English'));
     labels.forEach(([node, en, cn]) => {node.textContent = text(en,cn);});
     const copy = zh ? profile.zh : profile.en;
-    for (const field of ['role', 'affiliation', 'bio']) $('#' + field).textContent = copy[field];
+    for (const field of ['role', 'affiliation']) $('#' + field).textContent = copy[field];
+    $('#bio').setAttribute('aria-label', text('Research interests', '研究兴趣'));
+    $('#bio').replaceChildren(...copy.interests.map(topic => element('li', '', topic)));
     all('[data-contact]').forEach(a=>{
       const name = a.dataset.contact;
       a.href = (name === 'email' ? 'mailto:' : '') + (copy[name] || profile[name]);

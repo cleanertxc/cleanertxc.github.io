@@ -8,15 +8,17 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="home/media/mark.svg" type="image/svg+xml">
   <link rel="canonical" href="https://xichentan.com/">
-  <link rel="stylesheet" href="home/site.css">
+  <link rel="stylesheet" href="home/site.css?v=d479d9a1">
   <link rel="stylesheet" href="home/break.css">
-  <script src="data/profile.js" defer></script>
+  <script src="data/profile.js?v=fbdb4800" defer></script>
   <script src="data/publications.js?v=18560668" defer></script>
   <script src="data/patents.js" defer></script>
   <script src="home/site.js?v=949d1f66" defer></script>
   <script src="home/matrix.js?v=23789361" defer></script>
   <script src="home/fortune.js" defer></script>
   <script src="home/shutter.js" defer></script>
+  <script src="data/visit-regions.js?v=cd547fdb" defer></script>
+  <script src="home/visitors.js?v=d2952d74" defer></script>
 </head>
 <body id="top">
   <canvas id="matrix" aria-hidden="true" hidden></canvas>
@@ -53,7 +55,7 @@
         <p id="affiliation">College of Computer Science and Technology, National University of Defense Technology</p>
       </div>
       <img class="portrait" width="160" height="193" src="home/media/xichen.jpg" alt="Xichen Tan">
-      <p class="bio" id="bio">I work on long video understanding, vision-language reasoning, embodied AI and multimodal safety.</p>
+      <p class="bio" id="bio">I study long video understanding and vision–language reasoning. When key events happen hours apart, what should a model remember, and when should it revisit the footage to verify its answer? My interests in embodied AI and multimodal safety center on how agents revise their judgments when what they see conflicts with what they remember.</p>
       <div class="links">
         <a data-contact="email" href="mailto:tanxc23@nudt.edu.cn"><svg><use href="#mail"/></svg><span data-zh="邮箱">Email</span></a>
         <a data-contact="scholar" href="https://scholar.google.com/citations?user=YlHIglMAAAAJ"><svg><use href="#grad"/></svg>Google Scholar</a>
@@ -101,6 +103,22 @@
       <p data-zh="担任 ICLR、CVPR、NeurIPS、AAAI 和 WWW 等会议审稿人。">Reviewer for the International Conference on Learning Representations (ICLR), CVPR, NeurIPS, AAAI and The Web Conference (WWW).</p>
       <p data-zh="担任 IEEE Transactions on Image Processing（TIP）、IEEE Transactions on Circuits and Systems for Video Technology（TCSVT）、Expert Systems with Applications（ESWA）等期刊审稿人。">Reviewer for journals including IEEE Transactions on Image Processing (TIP), IEEE Transactions on Circuits and Systems for Video Technology (TCSVT) and Expert Systems with Applications (ESWA).</p>
       <p data-zh="中国计算机学会（CCF）专业会员。">Professional Member of the China Computer Federation (CCF).</p>
+    </section>
+    <section id="visitors" aria-labelledby="visitor-heading">
+      <div class="visitor-info">
+        <h2 id="visitor-heading" data-zh="全球访客分布">Visitors worldwide</h2>
+        <p id="visit-count" aria-live="polite">Last 30 days</p>
+        <p class="visitor-source">
+          <span data-zh="地区由">IP-based estimates by</span>
+          <a href="https://feed-pulse.com/free-visitor-globe-widget" rel="noreferrer">FeedPulse</a><span data-zh=" 根据 IP 估算"></span>
+          <span aria-hidden="true"> · </span>
+          <a href="https://feed-pulse.com/privacy" rel="noreferrer" data-zh="隐私说明">Privacy</a>
+        </p>
+      </div>
+      <div class="visitor-map">
+        <img width="560" height="248" loading="lazy" src="home/media/world-dots.svg?v=d172e02b" alt="">
+        <div id="visit-points"></div>
+      </div>
     </section>
   </main>
   <footer class="wrap">

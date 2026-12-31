@@ -107,13 +107,26 @@ h2{font:500 32px/1.28 var(--serif);letter-spacing:-.032em}
   display:grid;grid-template-columns:1fr min(44%,384px);gap:20px;
   align-items:center;border-top:1px solid var(--line);padding:21px 0;
 }
+.visitor-info{background:#fff}
 #visit-count{font-size:15px;margin:9px 0 6px;font-variant-numeric:tabular-nums}
+#visit-count button{display:inline-flex;align-items:center;gap:10px;min-height:32px}
+#visit-count button::after{content:"";width:6px;height:6px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#visit-count button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#visit-list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:4px 18px;
+  padding:0;margin-bottom:12px;color:var(--dim);font-size:13px;list-style:none;
+}
+#visit-list li{display:flex;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+#visit-list span{font-variant-numeric:tabular-nums;color:var(--accent)}
 .visitor-source{font-size:12.5px;color:var(--dim);text-wrap:pretty}
 .visitor-map{position:relative;background:#fff}
 .visitor-map img{display:block;width:100%;height:auto}
-.visit-point{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:16px;height:16px}
+.visit-point{
+  position:absolute;transform:translate(-50%,-50%);display:grid;grid-template:100% / 100%;place-items:center;
+  width:min(var(--target),24px);aspect-ratio:1;border-radius:50%;-webkit-tap-highlight-color:transparent;
+}
 .visit-point::before{
-  content:"";width:var(--diameter);height:var(--diameter);border-radius:50%;
+  content:"";width:clamp(4px,85%,var(--diameter));aspect-ratio:1;border-radius:50%;pointer-events:none;
   background:var(--accent);box-shadow:0 0 0 1.25px white;
 }
 .visit-point:is(:focus,:hover){z-index:1}
@@ -182,7 +195,6 @@ footer a{gap:3px}
   #visitors{grid-template-columns:1fr;gap:16px;padding:26px 0 22px}
   .visitor-map{width:min(100%,384px);justify-self:center}
   #visit-count{margin:7px 0 4px;font-size:14px}
-  .visit-point{width:20px;height:20px}
 }
 @media(max-width:370px){
   .wrap{width:calc(100% - 32px)}

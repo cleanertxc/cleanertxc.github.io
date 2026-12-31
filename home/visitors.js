@@ -7,10 +7,36 @@
   const regions = window.visitRegions;
   const { text } = window.site;
   const summary = document.getElementById('visit-count');
+  const list = document.getElementById('visit-list');
   const points = document.getElementById('visit-points');
   const live = [`https://${domain}`, `https://www.${domain}`].includes(location.origin);
   const privateMode = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   let stats;
+
+  function breakdown(countries, number) {
+    list.hidden = true;
+    list.replaceChildren();
+    if (countries.length < 2) return;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = summary.textContent;
+    toggle.title = text('Visits by country or region', '按国家和地区查看访问次数');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', list.id);
+    toggle.addEventListener('click', () => {
+      list.hidden = !list.hidden;
+      toggle.setAttribute('aria-expanded', String(!list.hidden));
+    });
+    summary.replaceChildren(toggle);
+    list.setAttribute('aria-label', toggle.title);
+    for (const {name, n} of countries) {
+      const row = document.createElement('li');
+      const count = document.createElement('span');
+      count.textContent = number.format(n);
+      row.append(name + ' ', count);
+      list.append(row);
+    }
+  }
 
   function render() {
     if (!live) {
@@ -33,15 +59,22 @@
     const total = visits(stats.total);
     summary.textContent = text(`${total} in the last 30 days`, `近 30 天 · ${total}`);
     const labels = Intl.DisplayNames && new Intl.DisplayNames([lang], {type:'region'});
-    points.replaceChildren();
-    for (const [code, n] of stats.countries) {
+    const countries = Array.from(stats.countries, ([code, n]) => {
       const [x, y] = regions[code];
+      return {x, y, name:labels?.of(code) || code, n};
+    }).sort((a,b) => b.n - a.n);
+    breakdown(countries, number);
+    points.replaceChildren();
+    for (const {x, y, name, n} of countries) {
       const pin = document.createElement('button');
       pin.type = 'button';
       pin.className = 'visit-point';
-      pin.setAttribute('aria-label', `${labels ? labels.of(code) : code} · ${visits(n)}`);
+      pin.setAttribute('aria-label', `${name} · ${visits(n)}`);
       pin.style.left = `${x / 560 * 100}%`;
       pin.style.top = `${y / 248 * 100}%`;
+      // Shrink hit areas only where neighboring labels would otherwise obscure each other.
+      const gap = Math.min(...countries.map(p => Math.hypot(x - p.x, y - p.y) || 560));
+      pin.style.setProperty('--target', `${gap / 560 * 100}%`);
       pin.style.setProperty('--diameter', Math.min(11, 5 + Math.log2(n + 1)) + 'px');
       if (x < 160 || x > 400) pin.dataset.edge = x < 160 ? 'left' : 'right';
       pin.addEventListener('click', () => pin.focus({preventScroll:true}));

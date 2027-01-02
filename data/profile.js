@@ -8,12 +8,12 @@ window.profile = {
     role: "Postdoctoral Researcher",
     affiliation: "College of Computer Science and Technology, National University of Defense Technology",
     interests: ["Long Video Understanding", "Vision-Language Reasoning", "Video Anomaly Detection", "Embodied AI", "Multimodal Safety"],
-    cv: "home/Xichen_Tan_CV.pdf?v=0e6beb12"
+    cv: "home/Xichen_Tan_CV.pdf?v=f00d4876"
   },
   zh: {
     role: "博士后",
     affiliation: "国防科技大学计算机学院",
     interests: ["长视频理解", "视觉语言推理", "视频异常检测", "具身智能", "多模态安全"],
-    cv: "home/Xichen_Tan_CV_zh.pdf?v=b36b96c6"
+    cv: "home/Xichen_Tan_CV_zh.pdf?v=63a2cbe8"
   }
 };

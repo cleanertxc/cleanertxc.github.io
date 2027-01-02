@@ -10,7 +10,7 @@ window.publications = [
     "selectedOrder": 1,
     "figure": {
       "file": "allvb.webp", "thumb": "allvb-thumb.webp", "number": 1,
-      "en": "ALLVB benchmark construction pipeline",
+      "en": "Construction of the ALLVB benchmark for long video understanding",
       "zh": "ALLVB 长视频理解基准构建流程"
     }
   },
@@ -24,7 +24,7 @@ window.publications = [
     "selectedOrder": 2,
     "figure": {
       "file": "sdvad.webp", "thumb": "sdvad-thumb.webp", "number": 2,
-      "en": "Discriminative and contrastive learning for scene-dependent anomaly detection",
+      "en": "Discriminative and contrastive learning framework for scene-dependent video anomaly detection",
       "zh": "场景依赖视频异常检测的判别与对比学习框架"
     }
   },
@@ -38,7 +38,7 @@ window.publications = [
     "selectedOrder": 3,
     "figure": {
       "file": "rag.webp", "thumb": "rag-thumb.webp", "number": 2,
-      "en": "RAG-Adapter retrieval and frame selection pipeline",
+      "en": "RAG-Adapter retrieval and keyframe selection pipeline",
       "zh": "RAG-Adapter 检索与关键帧选择流程"
     }
   },
@@ -67,7 +67,7 @@ window.publications = [
     "selectedOrder": 5,
     "figure": {
       "file": "dcgs.webp", "thumb": "dcgs-thumb.webp", "number": 2,
-      "en": "DCGS pipeline for controllable 3D stylization",
+      "en": "DCGS framework for controllable 3D style transfer",
       "zh": "DCGS 可控三维风格迁移框架"
     },
     "role": "Co-corresponding author"
@@ -96,7 +96,7 @@ window.publications = [
     "url": "https://doi.org/10.32604/cmc.2026.077803",
     "figure": {
       "file": "artflow.webp", "thumb": "artflow-thumb.webp", "number": 2,
-      "en": "ArtFlow watermark embedding and extraction",
+      "en": "ArtFlow framework for embedding and extracting watermarks in digital artwork",
       "zh": "ArtFlow 艺术图像水印嵌入与提取框架"
     },
     "role": "Co-first author"
@@ -110,7 +110,7 @@ window.publications = [
     "url": "https://doi.org/10.1093/comjnl/bxaf088",
     "figure": {
       "file": "blkinfom.webp", "thumb": "blkinfom-thumb.webp", "number": 3,
-      "en": "BlkInfoM index construction and information recovery",
+      "en": "BlkInfoM framework for index construction and information recovery",
       "zh": "BlkInfoM 索引构建与信息恢复框架"
     }
   },
@@ -123,7 +123,7 @@ window.publications = [
     "url": "https://doi.org/10.32604/cmc.2024.055150",
     "figure": {
       "file": "watermark.webp", "thumb": "watermark-thumb.webp", "number": 6,
-      "en": "General framework for dependent CNN-based image watermarking",
+      "en": "The survey’s general framework for dependent CNN-based image watermarking",
       "zh": "综述中的依赖型卷积神经网络图像水印通用框架"
     }
   }

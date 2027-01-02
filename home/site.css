@@ -114,6 +114,7 @@ h2{font:500 32px/1.28 var(--serif);letter-spacing:-.032em}
 .compact{padding:21px 0}
 .compact .work-body{grid-column:2}
 #patents,#experience,#service{padding:44px 0 0}
+#patents .section-head{flex-wrap:wrap;row-gap:4px}
 #patent-count{color:var(--dim);font-size:14px;text-align:right}
 .patent-meta,.patent-meta a{display:flex;align-items:center}
 .patent-meta{gap:3px 16px;flex-wrap:wrap;margin-top:4px;font-size:14px}

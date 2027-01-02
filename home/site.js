@@ -203,9 +203,11 @@
   function renderPatents() {
     const patents = window.patents;
     const grants = patents.filter(p => p.granted).length;
-    const pending = patents.filter(p => p.preExamination).length;
+    const filed = patents.filter(p => p.filed && !p.granted).length;
+    const pending = patents.filter(p => p.preExamination && !p.filed && !p.granted).length;
     const counts = [];
     if (grants) counts.push(text(grants + ' granted', '已授权 ' + grants + ' 项'));
+    if (filed) counts.push(text(filed + (filed === 1 ? ' application filed' : ' applications filed'), '申请已受理 ' + filed + ' 项'));
     if (pending) counts.push(text(pending + ' in pre-examination', '预审中 ' + pending + ' 项'));
     $('#patent-count').textContent = counts.join(' · ');
     const rows = patents.map(p => {
@@ -225,6 +227,8 @@
         const granted = element('time','',text('Granted ' + date, p.granted.replaceAll('-', '.') + ' 授权'));
         granted.dateTime = p.granted;
         item.append(granted);
+      } else if (p.filed) {
+        item.append(element('span','pending',text('Application filed','申请已受理')));
       } else if (p.preExamination) {
         item.append(element('span','pending',text('Under pre-examination','预审中')));
       }
